@@ -1,0 +1,1998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>LLM 行业与产品进展跟踪看板</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--surface:#fff;--surface2:#efefec;--text:#17191d;--dim:#646b76;--border:#e0e0da;--accent:#1d4fd7;--on-accent:#fff;--radius:10px;--cat-lang:#2456c8;--cat-image:#7c3aed;--cat-audio:#178a4c;--cat-3d:#8a5a2b;--cat-video:#d92d20;--cat-world:#e86a17;--cat-agent:#0e7490;--ppt-title:#123a7a;--matrix-head:#d9e4f2;--matrix-vendor:#eef3fa;--matrix-grid:#b9c6d8}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1013;--surface:#171a1f;--surface2:#1f232a;--text:#eceef1;--dim:#9aa3af;--border:#2a2f37;--accent:#6ea8ff;--on-accent:#0b1220;--cat-lang:#7aa7ff;--cat-image:#c0a2ff;--cat-audio:#4ade80;--cat-3d:#d9a05b;--cat-video:#ff8577;--cat-world:#ffa04d;--cat-agent:#38c6dd;--ppt-title:#a9c6ff;--matrix-head:#24344d;--matrix-vendor:#1d2735;--matrix-grid:#3a4658}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:36px;font:inherit}button{cursor:pointer;color:inherit;background:none;border:none}a{color:var(--accent)}
+main{max-width:1440px;margin:0 auto;padding:20px 16px 64px}.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}.small{font-size:13px}.xs{font-size:12px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.btn{background:var(--accent);color:var(--on-accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}
+.btn2{border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:14px;background:var(--surface)}
+.btn:disabled,.btn2:disabled{opacity:.5}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;flex-wrap:wrap;gap:4px;padding:8px 0;margin-top:12px}
+nav.tabs button{border-radius:8px;padding:6px 12px;font-size:14px;font-weight:500;color:var(--dim)}
+nav.tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+input[type=search],input[type=text],select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--text)}
+/* Keep the two comparison tables dense without reducing the model text. */
+main:has(.matrix-grid){max-width:1880px;padding-top:12px;padding-bottom:22px}
+main:has(.matrix-grid) nav.tabs{margin-top:4px;padding:5px 0}
+.matrix-tools{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:5px 0 8px}
+h1.matrix-title{font-size:clamp(20px,1.75vw,27px);font-weight:800;color:var(--ppt-title);margin:0;line-height:1.25}
+.matrix-tools input{justify-self:end;width:min(300px,100%);min-height:32px;padding:5px 10px}
+.matrix-tools p{margin:0;font-size:13px;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center}
+.legend button{display:flex;align-items:center;gap:5px;font-size:14px;padding:2px 0;min-height:27px}
+.sw{width:11px;height:11px;flex:none;border-radius:2px}
+.matrix-grid{display:grid;gap:14px;align-items:start;grid-template-columns:minmax(0,1fr);font-size:15px}
+.matrix-grid h2{font-size:1em;margin:0 0 5px}
+.matrix-grid h2 span{font-size:.9em;color:var(--dim);font-weight:400;margin-left:8px}
+table.matrix{width:100%;border-collapse:collapse;background:var(--surface);font:inherit;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.25;table-layout:fixed}
+.matrix col:first-child{width:6.7em}
+.matrix col:nth-child(2){width:calc(50% - 3.35em)}
+.matrix-grid>div:last-child col:nth-child(2){width:calc(42% - 2.81em)}
+table.matrix th,table.matrix td{border:1px solid var(--matrix-grid);padding:3px 7px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+table.matrix thead th{background:var(--matrix-head);font-weight:700;padding-block:5px}
+table.matrix th.vendor{background:var(--matrix-vendor);font-weight:600}
+.matrix-list{display:flex;align-items:center;flex-wrap:wrap;gap:1px .72em}
+.matrix-list .model-link{min-width:0;max-width:100%;min-height:0;line-height:1.35;padding:0;overflow-wrap:anywhere}
+.matrix-muted{display:flex;min-width:0;opacity:.25}
+.matrix-list sup,.matrix-list .dot{line-height:0;margin-left:1px}
+.matrix-list sup{font-size:.7em}
+.matrix-list .dot{font-size:.55em}
+.matrix-list .xs{font-size:.84em}
+@media(min-width:1100px){.matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1350px){.matrix-grid{font-size:16px}}
+@media(min-width:1600px){.matrix-grid{font-size:17px}}
+@media(max-width:1099px){
+ main:has(.matrix-grid) nav.tabs button{padding:4px 8px;min-height:32px}
+ main:has(.matrix-grid) .head{gap:7px}
+ main:has(.matrix-grid) .head button{font-size:13px;padding:5px 9px;min-height:30px}
+ .matrix-grid{font-size:16px}
+ .matrix-tools p{font-size:12px}
+ .legend{gap:2px 10px}
+}
+@media(max-width:900px){
+ .matrix-tools{grid-template-columns:1fr 235px}
+ .matrix-tools .legend,.matrix-tools p{grid-column:1/-1;text-align:left}
+}
+@media(max-width:660px){
+ main:has(.matrix-grid){padding-inline:10px}
+ main:has(.matrix-grid) nav.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ main:has(.matrix-grid) nav.tabs button{font-size:12px;padding-inline:0;min-height:28px}
+ main:has(.matrix-grid) .head button{font-size:12px;padding:5px 6px}
+ .matrix-tools{grid-template-columns:minmax(0,1fr)}
+ .matrix-tools p{line-height:1.4}
+ .matrix-title{font-size:19px}
+ .legend button{font-size:13px}
+ .matrix-tools input{width:100%;justify-self:start}
+ .matrix-grid{font-size:14px}
+ table.matrix th,table.matrix td{padding:4px 5px}
+ .matrix col:first-child{width:23%}
+ .matrix col:nth-child(2),.matrix-grid>div:last-child col:nth-child(2){width:38.5%}
+ .matrix-list{gap:2px 8px}
+ .matrix-list .model-link{line-height:1.42;min-height:23px}
+}
+.model-link{font-weight:500;text-align:left;padding:2px 0;min-height:32px;line-height:1.4}
+.model-link:hover{text-decoration:underline;text-underline-offset:2px}
+sup{font-size:10px;color:var(--dim)}.dot{color:var(--cat-audio);font-size:8px;vertical-align:super}
+.chip{border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:14px;background:transparent}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cards{display:grid;gap:12px}@media(min-width:900px){.cards{grid-template-columns:1fr 1fr}}@media(min-width:1280px){.cards.c3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h3{margin:6px 0 0;font-size:16px;line-height:1.4}.card h3 a{color:var(--text);text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dim);align-items:center}
+.cat-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px}.cat-tag i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.keynum{font-size:14px;margin-top:6px}
+.board-heading,.tile-label,.tile-foot,.product-line,.agent-tools{display:flex;align-items:center;gap:10px}
+.board-heading{margin:16px 0}
+.board-heading h2{margin:0;font-size:21px}
+.board-heading span,.board-info,.tile-foot,.tile-label small{color:var(--dim);font-size:13px}
+.board-catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.board-tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:12px;transition:border-color .15s,box-shadow .15s}
+.board-tile:hover,.board-tile:focus-visible{border-color:var(--tone);box-shadow:0 3px 12px #11235810}
+.tile-label i{display:grid;place-items:center;background:color-mix(in srgb,var(--tone) 10%,var(--surface));color:var(--tone);width:40px;height:40px;border-radius:10px;flex:none}
+.tile-label svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tile-label strong{display:block;font-size:17px;margin-top:2px}
+.tile-link{margin-left:auto;color:var(--dim);font-size:20px}
+.board-tile:hover .tile-link{color:var(--tone)}
+.board-tile p{font-size:14px;line-height:1.65;margin:0;color:color-mix(in srgb,var(--text) 78%,var(--dim))}
+.tile-foot{margin-top:auto;justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;font-variant-numeric:tabular-nums;font-size:12px}
+.tile-foot b{font-weight:500}
+.featured{order:-1;grid-column:1/-1;background:linear-gradient(110deg,color-mix(in srgb,var(--tone) 8%,var(--surface)),var(--surface));border-color:color-mix(in srgb,var(--tone) 24%,var(--border))}
+@media(min-width:1050px){
+ .featured{display:grid;align-items:center;grid-template-columns:220px 1fr 170px 25px;gap:24px;position:relative}
+ .featured .tile-link{position:absolute;right:20px}
+ .featured .tile-foot{margin:0;padding:0;border:0;justify-content:end}
+}
+@media(max-width:1199px){.board-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px) and (max-height:820px){
+ .board-heading{margin:6px 0 10px}
+ .board-catalog{gap:10px}
+ .board-tile{gap:8px;padding:12px 14px}
+ .board-tile p{font-size:13px;line-height:1.55}
+ .tile-label strong{font-size:16px}
+ .tile-foot{padding-top:7px}
+ .featured{gap:16px}
+ .featured .tile-foot{padding:0}
+}
+@media(max-width:900px){.board-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.board-catalog{grid-template-columns:minmax(0,1fr);gap:10px}.board-tile{padding:13px;gap:9px}}
+.board-info a,.agent-link,.back-boards,.agent-bench{color:var(--accent);font-size:13px;font-weight:550;text-decoration:none}
+.board-info a{margin-left:10px}
+.agent-link{padding:0;min-height:0;text-align:left}
+.back-boards{display:inline-block;margin-top:18px}
+.board-scroll{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:auto}
+table.rank-table{min-width:560px;table-layout:auto;font-size:14px}
+table.rank-table td,table.rank-table th{padding:12px;vertical-align:middle;line-height:1.5;word-break:normal;overflow-wrap:anywhere}
+table.rank-table th{white-space:nowrap;background:var(--surface2);color:var(--dim)}
+table.rank-table td:first-child{width:60px;font-weight:600}
+.rank-table tr:nth-child(-n+3) .rank-num,.game-table td:nth-child(4){color:var(--accent);font-weight:700}
+.rank-table tbody tr:hover{background:var(--surface2)}
+table.rank-table tr:last-child td{border:0}
+.rank-table td>a{color:var(--text);text-decoration:none;font-weight:550}
+.rank-table td>.model-link+a{color:var(--accent);font-size:12px}
+.rank-table td>a:hover,.agent-link:hover,.agent-bench:hover,.back-boards:hover{text-decoration:underline}
+.rank-table .score,.game-table th:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+table.game-table{min-width:705px}
+.product-line{width:100%;flex-wrap:wrap}
+.product-item{padding:13px 0}
+.agent-watch{margin-left:auto;border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:12px;color:var(--accent)}
+.agent-watch[aria-pressed=true]{background:var(--surface2);color:var(--dim)}
+.agent-tools{display:flex;gap:10px;margin-left:auto}
+.agent-tools input,.agent-tools select{font-size:14px}
+.agent-tools input{width:clamp(220px,25vw,350px)}
+.agent-tools select{width:175px}
+.agent-bench{font-size:13px}
+.agent-heading{flex-wrap:wrap}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:4px 8px;padding:0 0 13px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.stage-tabs button{border-radius:7px;padding:6px 11px;font-size:14px;color:var(--dim);min-height:34px}
+.stage-tabs button[aria-pressed=true],.stage-tabs button:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.stage-tabs button[aria-pressed=true]{font-weight:650}
+.stage-tabs span{font-size:12px;font-variant-numeric:tabular-nums;margin-left:3px}
+.product-grid .tile-label strong{line-height:1.25}
+.agent-tile .tile-label div,.agent-title div{min-width:0;overflow-wrap:anywhere}
+.agent-tile .tile-label small{font-size:12px}
+.agent-tile .tile-foot{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.agent-tile .tile-foot span{background:var(--surface2);padding:3px 7px;border-radius:5px}
+.agent-tile .tile-foot b{color:var(--tone);margin-left:auto}
+.agent-profile{max-width:1160px;margin:0 auto}
+.agent-title{gap:14px;margin:20px 0 12px}
+.agent-title h1{font-size:clamp(21px,2.2vw,30px);margin:3px 0 0;line-height:1.2}
+.agent-title i{width:54px;height:54px;border-radius:13px}
+.agent-title svg{width:30px;height:30px}
+.agent-title .agent-watch{background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;white-space:nowrap;padding:7px 15px;border-color:transparent}
+.agent-title .agent-watch[aria-pressed=true]{background:var(--surface);color:var(--accent);border-color:var(--border)}
+.agent-lead{font-size:16px;line-height:1.65;margin:0 0 22px}
+.agent-columns{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(255px,1fr);gap:20px;align-items:start}
+.agent-profile .card{padding:22px 24px}
+.agent-profile h3{font-size:18px;margin:0}
+.agent-profile h3.sec{margin:20px 0 7px}
+.agent-profile .small{margin:6px 0 12px;line-height:1.6}
+.agent-profile h4{font-size:14px;margin:0;color:var(--tone)}
+.agent-facts dl{margin:0;overflow-wrap:anywhere}
+.agent-facts dt{font-size:12px;margin:17px 0 4px;color:var(--dim)}
+.agent-facts dd{margin:0;font-size:14px;line-height:1.6}
+.agent-facts a{color:var(--accent);text-decoration:none}
+.agent-facts a:hover{text-decoration:underline}
+.stage-row,.agent-check{font-size:15px;line-height:1.75}
+.stage-row{display:grid;grid-template-columns:95px 1fr;gap:14px;padding:19px 0;border-top:1px solid var(--border)}
+.stage-row p,.agent-check p{margin:0}
+.deliverable{display:flex;gap:10px;align-items:baseline;margin-top:10px;font-size:14px}
+.deliverable b{flex:none;color:var(--dim);font-size:12px;font-weight:500;padding:1px 7px;background:var(--surface2);border-radius:5px}
+.agent-check{padding:14px 16px;background:color-mix(in srgb,var(--tone) 6%,var(--surface));border-radius:8px}
+.agent-check p{margin-top:4px;font-size:14px}
+#agent-related .board-heading{justify-content:space-between;margin:22px 0 0}
+#agent-related .rank-table{min-width:545px}
+#agent-related .rank-table th:nth-child(n+3){text-align:right}
+#agent-related .game-table td:nth-child(4){font-weight:normal;color:inherit}
+#agent-related .game-table td:nth-child(3){color:var(--accent);font-weight:bold}
+#agent-related .ov-item:hover{color:var(--accent)}
+@media(max-width:820px){
+ .agent-columns{grid-template-columns:minmax(0,1fr)}
+ .agent-profile .card{padding:15px}
+ .stage-tabs{gap:4px}
+ .stage-tabs button{padding:4px 7px;font-size:13px}
+ .agent-tools{width:100%}
+ .agent-tools input{flex:1;min-width:0}
+ .agent-tools select{width:min(40%,180px)}
+ .agent-heading{margin:10px 0}
+}
+@media(max-width:580px){
+ .agent-title{gap:9px}
+ .agent-title i{width:40px;height:40px}
+ .agent-title .agent-watch{padding:6px 9px;font-size:13px}
+ .stage-row{display:block;padding:13px 0;font-size:14px}
+ .stage-row h4{margin-bottom:6px}
+ .agent-lead{font-size:14px}
+ .agent-tile .tile-foot{gap:4px}
+ .agent-tile .tile-foot span{padding:2px 5px}
+}
+
+table.board{width:100%;border-collapse:collapse;font-size:13px}table.board td,table.board th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;word-break:break-word}
+.up{color:var(--cat-audio);font-weight:700}.down{color:var(--cat-video);font-weight:700}.new{color:var(--cat-world);font-weight:700}
+h2.sec{font-size:20px;margin:20px 0 10px}h3.sec{font-size:16px;margin:16px 0 8px}
+dl.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}dl.kv dt{font-size:12px;color:var(--dim)}dl.kv dd{margin:2px 0 0;font-weight:600}
+.bar-row{display:grid;grid-template-columns:96px 1fr 36px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.bar{height:14px;background:var(--surface2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.notice{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:14px 16px;font-size:14px;line-height:1.7}
+code{background:var(--surface2);padding:1px 6px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+ol.steps li{margin:8px 0;line-height:1.7}
+.pick-list{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:4px}
+body:not(.overview) main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-block:8px 20px}
+body:not(.overview) #view{flex:1;min-width:0}
+body:not(.overview) nav.tabs{margin-top:0}
+#bottom{margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+#refresh-msg:empty{display:none}
+.footer-note{margin:12px 0 0;font-size:12px;color:var(--dim);line-height:1.7}
+/* Fit the overview to the available display; keep the original detail pages intact. */
+#overview-head{display:none}
+body.overview{--bg:#f3f6fa;--border:#dce3ee;--text:#14243f;--dim:#596981;--accent:#2054cd;--surface2:#f1f5fb;--line:#e9edf5;--gap:clamp(8px,1.25vh,16px);--small:clamp(12px,.91vw,15px);--base:clamp(13px,1vw,17px);--title:clamp(15px,1.23vw,20px);font-size:var(--base);font-variant-numeric:tabular-nums}
+.overview #bottom{display:none}
+.overview main{height:100vh;height:100dvh;min-height:550px;max-width:2400px;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:0 clamp(12px,1.6vw,32px) var(--gap)}
+.overview #view{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--gap);padding-top:var(--gap)}
+.overview button,#overview-panel button{min-height:0}
+.overview button:focus-visible,#overview-panel button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.overview #overview-head{display:flex;align-items:center;gap:clamp(12px,1.6vw,30px);height:clamp(48px,6.7vh,78px)}
+.ov-brand,.ov-actions,.ov-actions button:not([hidden]),.ov-hd,.ov-segment,.ov-item,.ov-count{display:flex;align-items:center}
+.ov-brand{gap:10px;white-space:nowrap}
+.ov-brand svg{width:clamp(27px,2.2vw,40px);height:auto}
+.ov-brand strong{font-size:clamp(18px,1.5vw,26px);margin:0;font-weight:750;letter-spacing:-.035em}
+#snapshot-info{padding:1px 0 1px 16px;color:var(--dim);font-size:var(--small);border-left:1px solid var(--border);white-space:nowrap}
+#snapshot-info:hover,.overview .ov-more:hover{color:var(--accent);text-decoration:underline}
+.ov-actions{margin-left:auto;gap:8px}
+.ov-actions button{font-size:var(--small);font-weight:500;gap:6px;height:clamp(31px,3.85vh,40px);border-radius:7px;padding:0 11px;background:var(--surface);border:1px solid var(--border);white-space:nowrap}
+.ov-actions button:hover,.ov-kpi:hover,.ov-more:hover{background:var(--surface2);color:var(--accent)}
+.ov-actions button:disabled{opacity:.6}
+.ov-actions svg,.ov-kpi svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ov-actions .ov-find{color:var(--dim);font-weight:400;gap:9px}
+.ov-find kbd{margin-left:1.2vw;font-size:12px;border-radius:4px;border:1px solid var(--border);padding:1px 5px}
+#fullscreen{padding-inline:8px}
+.overview nav.tabs{margin:0;position:static;gap:clamp(4px,1.1vw,24px);padding:0;border-bottom:1px solid var(--border);background:none;flex-wrap:nowrap}
+.overview nav.tabs button{position:relative;white-space:nowrap;background:none;color:var(--dim);border-radius:0;padding:0 .48vw;height:clamp(32px,4.55vh,52px);font-size:var(--base)}
+.overview nav.tabs button:hover,.overview nav.tabs button[aria-pressed="true"]{color:var(--accent)}
+.overview nav.tabs button[aria-pressed="true"]{font-weight:700}
+.overview nav.tabs button[aria-pressed="true"]:after{content:"";position:absolute;height:3px;border-radius:4px 4px 0 0;background:currentColor;inset:auto 0 -1px}
+.ov-kpis,.ov-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 3px #12234303}
+.ov-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:clamp(7px,1.2vh,16px)}
+.ov-kpi{display:flex;align-items:center;gap:clamp(10px,1vw,22px);text-align:left;padding:0 1.35vw;white-space:nowrap;font-size:var(--small)}
+.ov-kpi+.ov-kpi{border-left:1px solid var(--border)}
+.ov-kpi i{display:grid;place-items:center;width:clamp(31px,2.8vw,48px);aspect-ratio:1;border-radius:9px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent)}
+.ov-kpi svg{width:55%;height:55%}
+.ov-kpi span,.ov-kpi small{color:var(--dim);font-size:inherit}
+.ov-kpi span{font-weight:500}
+.ov-count{align-items:baseline;gap:.8vw;line-height:1.1;margin-top:3px}
+.ov-count b{font:700 clamp(22px,2.05vw,38px)/1.05 Arial,sans-serif;letter-spacing:-.03em}
+.ov-kpi:nth-child(2) i{--accent:var(--cat-agent)}
+.ov-kpi:nth-child(3) i{--accent:var(--cat-image)}
+.ov-kpi:nth-child(4) i{--accent:var(--cat-world)}
+.ov-kpi:nth-child(5) i{--accent:var(--cat-audio)}
+.ov-layout{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);gap:var(--gap);min-height:0}
+.ov-box,.ov-side,.ov-halves,.ov-region,.ov-rows,.ov-ranks,.ov-stories{display:grid;min-width:0;min-height:0}
+.ov-box{padding-inline:clamp(10px,1.1vw,23px);padding-bottom:clamp(5px,.9vh,12px)}
+.ov-matrix,.ov-news{grid-template-rows:auto 1fr}
+.ov-hd{gap:12px;height:clamp(35px,5.3vh,64px);white-space:nowrap}
+.ov-hd h2{margin:0;font-size:var(--title);letter-spacing:-.01em}
+.ov-hd small{font-size:var(--small);color:var(--dim)}
+.ov-more{gap:5px;align-items:center;display:inline-flex;font-size:var(--small,13px);font-weight:500;padding:2px 0;color:var(--accent);text-decoration:none;margin-left:auto;white-space:nowrap}
+.ov-more span{font:1.25em Arial}
+.ov-segment{padding:2px;gap:1px;border-radius:6px;background:var(--surface2);margin-left:auto}
+.ov-segment+.ov-more{margin-left:.5vw}
+.ov-segment button{font-size:var(--small);padding:3px .65vw;line-height:1.45;color:var(--dim);border-radius:5px}
+.ov-segment button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px #3c5b8b20;color:var(--accent);font-weight:600}
+.ov-segment button:hover{color:var(--accent)}
+.ov-halves{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45vw;position:relative}
+.ov-halves:after{position:absolute;content:"";width:1px;background:var(--border);left:50%;inset-block:0}
+.ov-region{grid-template-rows:1.2fr 23fr 1.12fr}
+.ov-rows{grid-template-rows:repeat(var(--n),minmax(0,1fr))}
+.ov-tr{display:grid;grid-template-columns:minmax(0,2.95fr) repeat(6,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1.07fr);align-items:center;text-align:center;min-height:0;gap:1px;padding-inline:3px;line-height:1.13}
+.ov-rows>.ov-tr{border-bottom:1px solid var(--line)}
+.ov-tr>*{min-width:0;white-space:nowrap;line-height:1.15;padding:0;overflow:hidden;text-overflow:ellipsis}
+.ov-tr .ov-name,.ov-tr b{text-align:left;font-weight:550;padding-left:3px}
+.ov-tr .ov-name{height:100%;font-size:clamp(12px,.94vw,16px)}
+.ov-name:hover,.ov-total:hover{color:var(--accent);text-decoration:underline}
+.ov-rows .ov-tr:hover,.ov-rank:is(button):hover,.ov-stories button:hover{background:var(--surface2)}
+.ov-cell{color:var(--ink);background:color-mix(in srgb,var(--ink) var(--tint),var(--surface));font:600 clamp(12px,.98vw,17px)/1 Arial,sans-serif;border-radius:4px;margin-inline:1px;height:81%}
+.ov-cell:hover{background:var(--ink);color:var(--surface)}
+.ov-empty{color:color-mix(in srgb,var(--dim) 33%,transparent);font-size:12px}
+.ov-total{height:100%;font-weight:650;font-family:Arial,sans-serif}
+.ov-columns,.ov-head,.ov-sum{background:var(--surface2);font-size:var(--small);border-radius:5px;color:var(--dim)}
+.ov-columns b,.ov-sum b{font-weight:650;color:var(--text)}
+.ov-columns em{font-style:normal;color:var(--dim);font-weight:400}
+.ov-columns span{color:var(--ink,var(--dim));font-weight:600}
+.ov-sum span{font-weight:600}
+.ov-sum span:last-child{color:var(--accent)}
+.ov-side{gap:var(--gap);grid-template-rows:minmax(0,1.84fr) minmax(0,1fr)}
+.ov-leaders{grid-template-rows:auto clamp(21px,3.1vh,38px) minmax(0,1fr)}
+.ov-ranks,.ov-stories{grid-auto-rows:minmax(0,1fr)}
+.ov-rank,.ov-stories button{display:grid;align-items:center;gap:8px;text-align:left;line-height:1.2;min-width:0;padding:0 6px;grid-template-columns:minmax(0,1.06fr) minmax(0,1.77fr) minmax(0,.66fr)}
+.ov-rank>:last-child{text-align:right}
+.ov-rank>* ,.ov-stories button>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ov-rank b,.ov-stories b{font-weight:500}
+.ov-rank>span:first-child,.ov-rank strong,.ov-stories time{font-size:var(--small);color:var(--dim)}
+.ov-rank i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:2px}
+.ov-rank strong{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.ov-rank+.ov-rank,.ov-stories button{border-top:1px solid var(--line)}
+.ov-stories button{grid-template-columns:auto auto minmax(0,1fr);gap:10px;padding:0 2px}
+.ov-stories span{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,var(--surface));border-radius:4px;font-size:var(--small);padding:2px 5px}
+.ov-stories time{font-family:Arial,sans-serif}
+.ov-stories button:hover b,.ov-ranks button:hover b{color:var(--accent)}
+#overview-tip{position:fixed;z-index:60;background:#10223a;color:white;box-shadow:0 4px 18px #0b1b3920;max-width:min(360px,90vw);padding:9px 12px;border-radius:7px;line-height:1.6;font-size:13px;pointer-events:none;overflow-wrap:anywhere}
+#overview-panel{width:min(600px,94vw);padding:0;border-radius:13px;box-shadow:0 12px 60px #12234333;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+#overview-panel[open]{display:flex;flex-direction:column;max-height:85dvh}
+#overview-panel::backdrop{background:rgba(15,30,50,.32)}
+#overview-panel header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)}
+#overview-panel h2{margin:0;font-size:18px}
+#panel-close{font-size:22px;color:var(--dim);min-width:32px}
+#panel-body{overflow:auto;padding:15px 20px 20px}
+#panel-body p{line-height:1.7}
+#panel-body .card+.card{margin-top:10px}
+#ov-query{width:100%;margin-bottom:10px}
+.ov-item{gap:7px 14px;padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;font-size:14px;text-align:left;width:100%;overflow-wrap:anywhere}
+.ov-item .model-link{flex:1;min-height:24px}
+.ov-item:last-child{border:0}
+.ov-sub{width:100%;color:var(--dim);font-size:12px}
+@media(prefers-color-scheme:dark){body.overview{--bg:#0e1520;--surface:#161f2e;--border:#2b384d;--text:#ebf1fa;--dim:#a1b1c9;--surface2:#1e2b40;--accent:#8db7ff;--line:#263143}}
+
+.ov-expanded{grid-template-rows:auto minmax(0,1fr)}
+.ov-name-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;gap:1.3vw;font-size:var(--names,12px)}
+.ov-name-region{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.ov-name-region>b{background:var(--surface2);color:var(--dim);padding:.28em .5em;border-radius:4px;font-weight:600}
+.ov-name-list{display:flex;flex-direction:column;min-height:0}
+.ov-name-line{display:grid;grid-template-columns:7em 1fr;align-items:center;flex:1 0 auto;border-bottom:1px solid var(--line)}
+.ov-name-line:last-child{border:0}
+.ov-name-line:hover{background:var(--surface2)}
+.ov-name-line button{text-align:left;white-space:nowrap;padding:0 .42em;line-height:1.34;font-weight:500;color:var(--ink,var(--text))}
+.ov-name-line button:hover{text-decoration:underline}
+.ov-name-line>button{align-self:stretch;font-weight:600}
+.ov-name-line>div,.ov-key{display:flex;flex-wrap:wrap;align-items:center}
+.ov-key{gap:.68vw;font-size:var(--small);color:var(--dim)}
+.ov-key span:before{content:"";display:inline-block;background:var(--ink);width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:1px}
+.ov-hd h2 span{font-weight:500;font-family:Arial,sans-serif}
+.ov-name-line>div button+button{position:relative}
+.ov-name-line>div button+button:before{position:absolute;left:-1px;content:"";width:1px;height:.8em;top:.27em;background:var(--border)}
+body.overview.expanded #view{grid-template-rows:minmax(0,1fr)}
+@media(max-width:1200px){
+ .ov-key{font-size:11px;gap:5px}
+ .ov-key span:before{width:5px;height:5px;margin-right:3px}
+ .ov-name-line{grid-template-columns:6.6em 1fr}
+ .ov-name-line button{padding-inline:.32em}
+}
+@media(max-width:999px){
+ .ov-expanded .ov-key{display:none}
+ .ov-name-line button{white-space:normal;word-break:break-word}
+ .ov-name-line{grid-template-columns:6em minmax(0,1fr)}
+}
+@media(max-width:719px){
+ .ov-name-groups{grid-template-columns:1fr;font-size:13px}
+ .ov-name-list{gap:6px}
+ .ov-name-line button{line-height:1.8}
+}
+@media(max-width:1250px){
+ .ov-kpi{padding-inline:1.2vw;gap:8px}
+ .ov-kpi small{font-size:11px}
+ .ov-tr{padding-inline:0;grid-template-columns:minmax(0,3.55fr) repeat(6,minmax(0,1fr)) minmax(0,1.55fr) minmax(0,1.1fr)}
+ .ov-tr .ov-name,.ov-tr b{padding-left:0}
+ .ov-columns,.ov-sum,.ov-rank>span:first-child,.ov-rank strong{font-size:11px}
+ .ov-cell{margin-inline:0}
+ .ov-rank{padding-inline:2px;gap:5px}
+ .ov-rank i{width:5px;height:5px;margin-right:4px}
+ .ov-hd{gap:8px}
+}
+@media(max-width:1110px){
+ .ov-hd small,.ov-kpi i,.ov-find kbd{display:none}
+ .ov-kpi{justify-content:center}
+ .ov-rank{grid-template-columns:minmax(0,1.12fr) minmax(0,1.63fr) minmax(0,.71fr)}
+ .ov-actions button{padding-inline:7px}
+ .ov-rank i{display:none}
+}
+@media(max-height:770px){
+ .ov-kpi i{width:31px}
+ .ov-count b{font-size:23px}
+ .ov-tr .ov-name,.ov-cell{font-size:12px}
+ .ov-tr,.ov-rank,.ov-stories button{font-size:13px}
+ .ov-columns,.ov-sum{font-size:11px}
+ .ov-hd{height:35px}
+ .ov-hd h2{font-size:15px}
+ .ov-segment button{padding-block:1px}
+}
+@media(max-height:675px){
+ body.overview{--gap:6px;--small:11px;--base:12px}
+ .overview #overview-head{height:41px}
+ .overview nav.tabs button{height:29px}
+ .ov-kpi i{display:none}
+ .ov-kpi>div{display:flex;gap:9px;align-items:center}
+ .ov-kpi{justify-content:center;padding-inline:0}
+ .ov-count{margin:0}
+ .ov-count b{font-size:19px}
+ .ov-rows .ov-tr{border:0}
+ .ov-tr{font-size:12px}
+ .ov-columns,.ov-sum{font-size:11px}
+ .ov-cell{height:92%}
+ .ov-hd{height:30px}
+ .ov-more{font-size:11px}
+ .ov-hd h2{font-size:14px}
+ .ov-side{grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
+ .ov-rank,.ov-stories button{font-size:12px}
+ .ov-leaders{grid-template-rows:auto 19px minmax(0,1fr)}
+ .ov-box{padding-bottom:3px}
+}
+@media(max-width:999px){
+ .ov-actions button span,.ov-hd small,.ov-kpi small{display:none}
+ .ov-kpi>div{display:flex;gap:8px;align-items:center}
+ .ov-count{margin:0}
+ .ov-count b{font-size:19px}
+ .overview nav.tabs{justify-content:space-between;gap:2px}
+ .overview nav.tabs button{font-size:12px;padding-inline:2px}
+ .ov-box{padding-inline:7px}
+ .ov-halves{gap:10px}
+ .ov-columns em{display:none}
+ .ov-hd{gap:6px}
+ .ov-segment button{font-size:11px}
+ .ov-rank,.ov-stories button{font-size:12px;gap:4px}
+ .ov-layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .ov-tr{grid-template-columns:minmax(0,3.6fr) repeat(6,minmax(0,1fr)) minmax(0,1.75fr) minmax(0,1.1fr)}
+ .ov-tr .ov-name{font-size:11px}
+ .ov-columns,.ov-sum{font-size:10px}
+ .ov-rank{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,.75fr)}
+}
+@media(min-width:720px) and (max-width:999px) and (min-height:820px){
+ .ov-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1.58fr) minmax(0,1fr)}
+ .ov-side{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);grid-template-rows:1fr}
+ .ov-tr .ov-name{font-size:12px}
+ .ov-columns,.ov-sum{font-size:11px}
+ .ov-hd{height:33px}
+ .ov-leaders{grid-template-rows:auto 0 minmax(0,1fr)}
+ .ov-head{display:none}
+ .ov-ranks{grid-row:3}
+ .ov-segment button{padding-block:2px}
+ .ov-tr{font-size:11px}
+ .ov-cell{margin-inline:1px;font-size:11px}
+ .overview #overview-head{height:44px}
+ .overview nav.tabs button{height:30px}
+ .ov-kpis{padding-block:7px}
+}
+@media(min-width:720px) and (max-width:999px) and (max-height:819px){
+
+ .ov-rows .ov-tr .ov-cell{font-size:10px}
+ .ov-tr .ov-name{font-size:11px}
+}
+@media(max-width:719px){
+ .overview main{height:auto;min-height:100dvh;padding-inline:10px}
+ .overview #overview-head{flex-wrap:wrap;height:auto;padding:10px 0;gap:6px}
+ #snapshot-info{order:3;flex-basis:100%;border:0;padding:2px 0;text-align:left}
+ .ov-actions{gap:4px}
+ .ov-actions button,#fullscreen{padding-inline:6px}
+ .ov-brand{gap:6px}
+ .ov-brand strong{font-size:16px}
+ .ov-brand svg{width:23px}
+ .overview nav.tabs{flex-wrap:wrap;justify-content:start;gap:0}
+ .overview nav.tabs button{width:16.66%;height:31px}
+ .ov-kpi>div{display:block;text-align:center}
+ .ov-kpi span{font-size:11px}
+ .ov-count{justify-content:center;margin-top:4px}
+ .ov-kpi:nth-child(3) span{font-size:0}
+ .ov-kpi:nth-child(3) span:after{content:"产品";font-size:11px}
+ .ov-layout,.ov-side,.ov-halves{display:flex;flex-direction:column}
+ .ov-halves:after{display:none}
+ .ov-tr{height:27px;grid-template-columns:minmax(0,3.6fr) repeat(6,minmax(0,1fr)) minmax(0,1.6fr) minmax(0,1.12fr)}
+ .ov-blank{display:none}
+ .ov-rows,.ov-region{grid-template-rows:auto}
+ .ov-columns,.ov-sum{font-size:11px}
+ .ov-tr .ov-name{font-size:12px}
+ .ov-cell{margin-inline:1px}
+ .ov-hd{height:38px}
+ .ov-hd h2{font-size:14px}
+ .ov-hd .ov-more{font-size:11px}
+ .ov-segment button{padding:3px 5px}
+ .ov-stories button,.ov-ranks button{min-height:32px}
+
+ .ov-leaders{grid-template-rows:auto 24px auto}
+ .ov-stories time{font-size:11px}
+ .ov-rank{grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr) minmax(0,.7fr)}
+ .ov-hd{flex-wrap:wrap;height:auto;min-height:40px;padding-block:4px}
+}
+
+/* Narrow desktop windows use abbreviated (still color coded) column headers. */
+.ov-mini{display:none}
+@media(min-width:720px) and (max-width:999px) and (max-height:819px){
+ .ov-columns span:not(:last-child),.ov-sum span:not(:last-child){display:block}
+ .ov-tr:not(.ov-columns,.ov-sum),.ov-columns,.ov-sum{grid-template-columns:minmax(0,5.1fr) repeat(7,minmax(0,1fr)) 1.6fr;padding-inline:0}
+ .ov-columns span:not(:last-child){font-size:0}
+ .ov-columns span:not(:last-child):after{font-size:10px;content:attr(data-short)}
+ .ov-columns span:last-child{font-size:0}
+ .ov-columns span:last-child:after{content:"总";font-size:10px}
+ .ov-sum span{font-size:9px}
+ .ov-tr .ov-name{font-family:Arial,"Microsoft YaHei",sans-serif}
+ .ov-matrix .ov-hd{gap:4px}
+ .ov-hd .ov-more{font-size:11px}
+ .ov-matrix .ov-hd h2{font-size:13px}
+}
+@media(min-width:1000px){
+ .ov-rank{grid-template-columns:minmax(0,1fr) minmax(0,1.91fr) minmax(0,.63fr)}
+ .ov-ranks .ov-rank b{font-family:Arial,"Microsoft YaHei",sans-serif}
+}
+@media(max-width:719px){
+ .ov-matrix .ov-halves{display:none}
+ .ov-matrix .ov-mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:3px}
+ .ov-mini button{border-radius:3px;color:var(--text);background:var(--surface2);font:11px Arial,"Microsoft YaHei",sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 1px;min-height:22px}
+ .ov-mini button:disabled{opacity:.36}
+ .ov-mini em{font-style:normal;color:var(--accent);margin-left:4px}
+
+ .ov-stories button,.ov-ranks button{min-height:26px}
+ .ov-rank{grid-template-columns:minmax(0,1.08fr) minmax(0,2fr) minmax(0,.7fr)}
+ .ov-rank b{font:11.5px Arial,"Microsoft YaHei",sans-serif}
+ .ov-matrix .ov-hd{gap:3px}
+ .ov-matrix .ov-hd h2,.ov-matrix .ov-hd small{font-size:0}
+ .ov-matrix .ov-hd h2:before{content:"跟踪厂商";font-size:13px}
+ .ov-segment button{font-size:10.5px;padding:2px 4px}
+ .ov-leaders .ov-head{display:none}
+ .ov-leaders{grid-template-rows:auto 1fr}
+ .ov-stories button{gap:5px}
+ .ov-box{padding-bottom:5px}
+
+ .ov-hd{min-height:33px;padding-block:3px}
+ .ov-hd h2{font-size:13px}
+ .ov-kpis{padding-block:5px}
+ .ov-count b{font-size:17px}
+ .overview nav.tabs button{height:26px}
+ body.overview{--gap:6px;--small:11px}
+ .ov-actions #fullscreen{display:none}
+}
+@media(max-width:499px){
+ .ov-mini em{display:none}
+}
+@media(max-width:719px) and (min-height:730px){
+ body.overview:not(.expanded) main{height:100dvh}
+ .ov-layout,.ov-side{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.85fr)}
+ .ov-side{grid-template-rows:minmax(0,2.75fr) minmax(0,1fr)}
+ .ov-stories button,.ov-ranks button,.ov-mini button{min-height:0}
+ .ov-matrix{grid-template-rows:auto minmax(0,1fr)}
+ .ov-stories button{font-size:11.5px}
+ .ov-news{grid-template-rows:auto minmax(0,1fr)}
+}
+@media(max-width:365px){
+ .ov-mini button{font-size:10px}
+ .ov-rank b,.ov-rank>span:first-child,.ov-rank strong{font-size:10px}
+ .ov-hd .ov-more{font-size:10px}
+ .ov-segment button{padding:2px}
+ .ov-kpi span,.ov-kpi:nth-child(3) span:after{font-size:10px}
+ .ov-kpi:nth-child(3) span{font-size:0}
+}
+
+@media(min-width:720px) and (max-height:590px){
+ .ov-name-line button{line-height:1.19}
+ .ov-expanded .ov-hd{height:27px}
+}
+@media(min-width:720px) and (max-width:999px) and (max-height:819px){
+ .ov-rank{grid-template-columns:1.03fr 1.88fr .71fr}
+ .ov-rank>span:first-child,.ov-rank strong{font-size:10px}
+ .ov-rank b{font:11px Arial,"Microsoft YaHei",sans-serif}
+ .ov-tr .ov-name{font-size:10.5px}
+}
+@media(min-width:720px) and (max-width:1199px){
+ .ov-rank .ov-long{font:11px Arial,sans-serif;letter-spacing:-.02em}
+}
+@media(min-width:720px) and (max-width:999px) and (min-height:820px){
+ .ov-stories b{white-space:normal;font-size:11px}
+ .ov-stories span,.ov-stories time{font-size:10px}
+}
+@media(min-width:1000px) and (max-width:1100px){.ov-stories button{gap:6px}}
+@media(max-width:719px){.ov-rank .ov-long{font-size:10.5px;letter-spacing:-.02em}}
+@media(prefers-color-scheme:light){.overview{--cat-world:#b24a08;--cat-audio:#107446}}
+/* Keep thirteen tabs on two rows, giving the product label two columns. */
+@media(max-width:719px){
+ body.overview nav.tabs,body:not(.overview) main nav.tabs,body:not(.overview) main:has(.matrix-grid) nav.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0}
+ body.overview nav.tabs button,body:not(.overview) main nav.tabs button,body:not(.overview) main:has(.matrix-grid) nav.tabs button{width:auto;padding-inline:0;white-space:nowrap;font-size:clamp(9px,3vw,12px);min-height:26px}
+ nav.tabs button[data-tab="Agent 与产品"]{grid-column:span 2}
+}
+@media(min-width:720px) and (max-width:1100px){
+ .overview nav.tabs{gap:2px;justify-content:space-between}
+ .overview nav.tabs button{padding-inline:2px;font-size:clamp(11px,1.4vw,14px)}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="loader" class="notice"><span role="status" id="loading">正在读取看板摘要…</span><div class="toolbar"><button hidden class="btn2" id="retry" type="button">重试</button><label id="choose-folder" hidden>选择 data 目录　<input id="folder" type="file" webkitdirectory multiple></label><label id="choose" hidden>选择 radar.json　<input type="file" id="file" accept=".json,application/json"></label></div></section>
+<div id="overview-head">
+  <div class="ov-brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2054cd"/><g stroke="white" stroke-width="1.55"><circle cx="16" cy="16" r="10.5" opacity=".65"/><circle cx="16" cy="16" r="6" opacity=".75"/><path d="M16 16 25 7" stroke-linecap="round"/></g><g fill="white"><circle cx="16" cy="16" r="2"/><circle cx="10.5" cy="20.75" r="2"/><circle cx="21.4" cy="10.6" r="1.8"/></g></svg><strong role="heading" aria-level="1">大模型与 Agent 雷达</strong></div>
+  <button type="button" id="snapshot-info" data-ov="info"></button>
+  <div class="ov-actions">
+    <button type="button" data-ov="search" aria-label="搜索厂商、模型和动态" class="ov-find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 5 5"/></svg><span>搜索厂商、模型、动态</span><kbd>/</kbd></button>
+    <button type="button" id="ov-refresh" aria-label="浏览器直连刷新榜单" title="浏览器直连刷新榜单"><svg viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-.7 6M20 4v6h-6"/></svg><span>刷新榜单</span></button>
+    <button type="button" data-ov="download" aria-label="下载看板" title="下载看板"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载</span></button>
+    <button type="button" id="fullscreen" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="看板视图"></nav>
+<div id="view"></div>
+<footer id="bottom" hidden>
+<div class="head">
+<div>
+<p class="mono xs dim" id="snap-line" style="margin:0"></p>
+<p class="small dim" id="stats-line" style="margin:4px 0 0"></p>
+<p class="mono xs dim" id="source-line" style="margin:6px 0 0"></p>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn2" id="refresh-btn" type="button">浏览器直连刷新榜单</button>
+<button class="btn" id="download-btn" type="button">下载 index.html（部署用）</button>
+</div>
+</div>
+<p class="xs dim" id="refresh-msg" role="status" style="margin:8px 0 0"></p>
+<p class="footer-note">静态版：数据来自分片目录或离线快照，动态与 Higgsfield 榜单不自动更新；Hugging Face、Arena 官方数据集、GitHub 可用上方按钮在浏览器端直连刷新，刷新结果只存在当前页面。关注与管理修改保存在本机浏览器 localStorage。</p>
+</footer>
+</main>
+<dialog id="overview-panel" aria-labelledby="panel-title"><header><h2 id="panel-title"></h2><button type="button" id="panel-close" aria-label="关闭">×</button></header><div id="panel-body"></div></dialog>
+<div id="overview-tip" role="tooltip" hidden></div>
+<script>
+"use strict";
+
+/* Keep the download independent of the current view and local browser data. */
+const pageSource = "<!doctype html>\n" + document.documentElement.outerHTML;
+const byId = id => document.getElementById(id);
+
+function asIndex(rows, label, numeric=false) {
+  const result = new Map();
+  for (const row of rows) {
+    const good = numeric ? Number.isSafeInteger(row.id) && row.id>0 : typeof row.id==="string" && row.id.length;
+    if (!good || result.has(row.id)) throw new Error(label+" 存在缺失或重复的 ID");
+    result.set(row.id,row);
+  }
+  return result;
+}
+function lookup(index, id, label) {
+  if (!index.has(id)) throw new Error(label+" 未找到 "+id);
+  return index.get(id);
+}
+function safeLink(value) {
+  const url = new URL(value);
+  if(url.protocol!=="https:" && url.protocol!=="http:") throw new Error("链接格式错误");
+  return url.href;
+}
+function formatMetrics(keys, values, labels) {
+  const number = n => n.toLocaleString("en-US",{maximumFractionDigits:8});
+  return keys.flatMap(k=>{
+    const v=values[k];
+    if(!Number.isFinite(v)) return [];
+    switch(k){
+      case "overall": case "earlierModule": case "finalModule": return labels[k].label+" "+v.toFixed(2);
+      case "rating": return "Arena 分 "+number(v)+(values.ratingLower!=null && values.ratingUpper!=null ?
+        "（"+number(values.ratingLower)+"–"+number(values.ratingUpper)+"）":"");
+      case "ratingLower": case "ratingUpper": return [];
+      case "score": return values.sessions!=null ? "得分 "+v.toFixed(3) : "分 "+number(v);
+      case "winRatePct": return "胜率 "+v.toFixed(1)+"%";
+      case "votes": return "票 "+number(v);
+      case "sessions": return "会话 "+number(v);
+      case "starsToday": return "今日 +"+number(v)+" stars";
+      default: return (labels[k]?.label||k)+" "+number(v);
+    }
+  }).join(" · ") || "—";
+}
+function formatDetails(batch, entry, resource) {
+  const d=entry.details||{};
+  const total=batch.metrics?.totalVotes;
+  return [d.organization,d.license,d.rankNote,resource?.language,resource?.description,
+    resource?.pipelineTag,resource?.sdk,resource?.createdOn && "创建 "+resource.createdOn,
+    d.harness,d.configuration,d.environment,
+    total!=null && "全榜总票 "+total.toLocaleString("en-US"),
+    batch.sourceDate && (total!=null?"数据更新 ":"榜单发布 ")+batch.sourceDate
+  ].filter(Boolean).join(" · ");
+}
+
+// Only normalized fields drive the UI. Migration raw values are for audit only.
+function readRadar(data) {
+  if(!/^1\./.test(data?.schemaVersion)) throw new Error("需要 radar.json 1.x 格式");
+  if(!Number.isFinite(Date.parse(data.meta?.snapshotAt))) throw new Error("缺少快照时间");
+  for (const key of ["vendors","models","events","resources","sources","leaderboards","boardSnapshots"]) {
+    if(!Array.isArray(data[key])) throw new Error("数据表缺失或格式错误 "+key);
+  }
+  const taxonomy=data.taxonomy;
+  const vendors=asIndex(data.vendors,"厂商",true), models=asIndex(data.models,"模型",true);
+  const resources=asIndex(data.resources,"资源"), sources=asIndex(data.sources,"来源");
+  const definitions=asIndex(data.leaderboards,"分榜");
+  asIndex(data.events,"动态",true);
+  asIndex(data.boardSnapshots,"批次");
+  if(!taxonomy?.categories || !taxonomy.openWeights || !taxonomy.eventTypes || !taxonomy.metrics ||
+     !data.sourceStatus) throw new Error("缺少数据字典或来源状态");
+  for(const key of Object.keys(taxonomy.categories)){
+    if(!/^[a-z0-9_-]+$/i.test(key)) throw new Error("类别编码错误");
+  }
+  for(const m of models.values()){
+    lookup(vendors,m.vendorId,"模型所属厂商");
+    if(!Object.hasOwn(taxonomy.categories,m.category) || !m.name) throw new Error("模型名称或分类错误 "+m.id);
+  }
+  const events=data.events.map(e=>{
+    const names=e.vendorIds.map(id=>lookup(vendors,id,"动态厂商").name);
+    const modelNames=e.modelIds.map(id=>lookup(models,id,"动态模型").name);
+    const refs=e.sourceIds.map(id=>lookup(sources,id,"动态来源"));
+    const date=e.publishedOn||e.observedOn||e.effectiveOn;
+    if(!refs.length || !/^\d{4}-\d\d-\d\d$/.test(date)) throw new Error("动态缺少来源或日期 "+e.id);
+    refs.forEach(s=>safeLink(s.url));
+    return {...e,refs,sourceUrl:refs[0].url, vendorNames:names.length?names:[e.vendorName].filter(Boolean),
+      vendorName:names.join("、")||e.vendorName||"", modelName:e.modelName||modelNames.join("、"),
+      publishedDate:date, dateIsFetch:!e.publishedOn&&!!e.observedOn, effectiveOnly:!e.publishedOn&&!e.observedOn};
+  }).sort((a,b)=>b.publishedDate.localeCompare(a.publishedDate));
+
+  // Compare instants, not timestamp strings. Different sources use different UTC offsets.
+  const latest=new Map();
+  for(const batch of data.boardSnapshots){
+    lookup(definitions,batch.boardId,"榜单");
+    if(!Number.isFinite(Date.parse(batch.batchAt))) throw new Error("无效的榜单采集时间");
+    const previous=latest.get(batch.boardId);
+    if(!previous || Date.parse(batch.batchAt)>Date.parse(previous.batchAt)) latest.set(batch.boardId,batch);
+  }
+  const boards=[], sourceLabels=Object.create(null), notes=Object.create(null);
+  for(const def of data.leaderboards){
+    const s=lookup(sources,def.sourceId,"榜单来源");
+    sourceLabels[s.id]=s.name;
+    if(s.note) notes[s.id]={text:s.note,href:safeLink(s.url),link:"来源 ↗"};
+    const batch=latest.get(def.id);
+    if(!batch) continue;
+    for (const entry of batch.entries) {
+      const resource=entry.resourceId ? lookup(resources,entry.resourceId,"榜单资源") : null;
+      if(entry.modelId!=null) lookup(models,entry.modelId,"榜单模型");
+      if(entry.rank!=null && (!Number.isSafeInteger(entry.rank)||entry.rank<1)) throw new Error("榜单名次错误 "+entry.id);
+      boards.push({
+        id:entry.id,source:s.id,boardId:def.id,metrics:entry.metrics,productId:entry.productId,harness:entry.details?.harness,board:def.originalName===""?"":def.name,
+        rank:entry.rank,prevRank:entry.prevRank,name:entry.name,category:entry.category,
+        matchedModelId:entry.modelId,batchAt:batch.batchAt,
+        url:safeLink(entry.url||resource?.url||batch.sourceUrl||s.url),
+        metric:formatMetrics(def.metricKeys,entry.metrics,taxonomy.metrics),
+        extra:formatDetails(batch,entry,resource)
+      });
+    }
+  }
+  return {vendors:data.vendors,models:data.models,events,boards,sourceLabels,notes,
+    snapshotAt:data.meta.snapshotAt,status:data.sourceStatus,taxonomy};
+}
+
+// The overview is self-contained. All other tables are shared lazily by view.
+function shardStore(folder){
+  const cache=new Map(),pending=new Map();
+  let overview,manifest,catalog,events,searchReady=false;
+  async function read(name,record){
+    if(!/^[a-z0-9._/-]+$/i.test(name)||name.includes("..")||name.startsWith("/"))throw Error("分片路径无效");
+    let bytes;
+    if(folder){
+      const f=folder.get(name);
+      if(!f)throw Error("缺少 "+name);
+      bytes=await f.arrayBuffer();
+    }else{
+      const url="./data/"+name+(record?"?v="+record.sha256.slice(0,16):"");
+      const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+      if(!r.ok)throw Object.assign(Error(name+" · HTTP "+r.status),{status:r.status});
+      bytes=await r.arrayBuffer();
+    }
+    if(record){
+      if(record.bytes!==bytes.byteLength)throw Error(name+" 大小变化，请刷新页面");
+      if(globalThis.crypto?.subtle){
+        const hash=await crypto.subtle.digest("SHA-256",bytes);
+        if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("")!==record.sha256)
+          throw Error(name+" 校验失败，请刷新页面");
+      }
+    }
+    try{return JSON.parse(new TextDecoder().decode(bytes))}
+    catch{throw Error(name+" JSON 格式不正确")}
+  }
+  function once(key,fn){
+    if(!pending.has(key))pending.set(key,fn().finally(()=>pending.delete(key)));
+    return pending.get(key);
+  }
+  function part(record){
+    const name=record.path;
+    if(cache.has(name))return cache.get(name);
+    return once(name,async()=>{
+      const value=await read(name,record);
+      if(cache.size>=24)cache.delete(cache.keys().next().value);
+      cache.set(name,value);
+      return value;
+    });
+  }
+  async function many(records){
+    const result=[];
+    for(let i=0;i<records.length;i+=5){
+      const batch=await Promise.all(records.slice(i,i+5).map(part));
+      for(const rows of batch)result.push(rows);
+    }
+    return result.flat();
+  }
+  async function open(){
+    overview=await read("overview.json");
+    if(overview.format!==2)throw Error("摘要版本不兼容");
+    return overview;
+  }
+  async function info(){
+    return manifest||once("manifest",async()=>{
+      const m=await read("manifest.json");
+      if(m.format!==2||m.revision!==overview.revision)throw Error("数据版本已变化，请刷新页面");
+      return manifest=m;
+    });
+  }
+  async function base(){
+    return catalog||(catalog=await part((await info()).catalog));
+  }
+  async function boards(id){
+    const m=await info();
+    const keys=Number.isInteger(m.boardFiles?.[id])?[m.boardFiles[id]]:m.latest;
+    return readRadar({...await base(),events:[],boardSnapshots:await many(keys.map(i=>m.archive.boardSnapshots[i]))}).boards;
+  }
+  async function index(filter){
+    if(events)return events;
+    const load=async()=>{
+      const m=await info(),d=await base();
+      const vendors=asIndex(d.vendors,"厂商",true);
+      const months=filter?m.months.filter(filter):m.months;
+      const rows=await many(months.flatMap(month=>month.index));
+      return rows.map(([id,storyId,publishedDate,category,importance,vendorIds,modelIds,productIds,label,file])=>{
+        const vendorNames=vendorIds.length?vendorIds.map(v=>lookup(vendors,v,"厂商").name):[label].filter(Boolean);
+        return {id,storyId,publishedDate,category,importance,vendorIds,modelIds,productIds,vendorNames,
+          vendorName:vendorNames.join("、"),file};
+      });
+    };
+    return filter?load():once("events",async()=>events=await load());
+  }
+  async function search(){
+    if(searchReady)return;
+    return once("terms",async()=>{
+      const m=await info(),d=await base(),items=asIndex(await index(),"动态",true),models=asIndex(d.models,"模型",true);
+      for(const [id,title,conclusion,modelName,keyNumbers] of await many(m.months.flatMap(month=>month.search))){
+        const row=lookup(items,id,"动态");
+        Object.assign(row,{title,conclusion,keyNumbers,modelName:modelName||row.modelIds.map(i=>models.get(i).name).join("、")});
+      }
+      searchReady=true;
+    });
+  }
+  async function details(items){
+    if(!items.length)return [];
+    const m=await info(),d=await base();
+    const paths=new Set(items.map(e=>e.file));
+    const records=m.archive.events.filter(r=>paths.has(r.path));
+    const wanted=new Set(items.map(e=>e.id));
+    const rows=(await many(records)).filter(e=>wanted.has(e.id));
+    const byId=asIndex(readRadar({...d,events:rows,boardSnapshots:[]}).events,"动态",true);
+    return items.map(e=>lookup(byId,e.id,"动态"));
+  }
+  async function exportAll(){
+    const m=await info(),d={...await base()},order=await part(m.order);
+    for(const [key,records] of Object.entries(m.archive)){
+      const positions=new Map(order[key].map((id,i)=>[id,i]));
+      d[key]=(await many(records)).sort((a,b)=>(positions.get(a.id)??Infinity)-(positions.get(b.id)??Infinity));
+    }
+    return d;
+  }
+  return {open,base,index,boards,search,details,exportAll,info};
+}
+
+function startBoard(data, SNAP, store) {
+const CATS=Object.entries(SNAP.taxonomy.categories);
+const catLabel=k=>SNAP.taxonomy.categories[k]||k;
+const catColor=k=>/^[a-z0-9_-]+$/i.test(k) ? "var(--cat-"+k+",var(--text))" : "var(--text)";
+const OPEN=SNAP.taxonomy.openWeights, TYPE=SNAP.taxonomy.eventTypes;
+const SRC=SNAP.sourceLabels, SRC_NOTE=SNAP.notes;
+
+var TABS=["总览","厂商矩阵","动态","榜单","Agent 与产品","模型库","厂商","对比","时间线","周简报","关注","管理","部署说明"];
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let selectedRows=[],agentReturn=null;
+var state={tab:"总览",boardId:null,agentId:null,agents:{q:"",stage:"all",type:"all"},modelId:null,boards:SNAP.boards.slice(),boardLive:{},
+ watch:ls("llm-board-watch",(data.watchlist||[]).filter(w=>w.kind==="model"||w.kind==="vendor"||w.kind==="product")),custom:ls("llm-board-custom-models",[]),hidden:ls("llm-board-hidden",[]),
+ matrixQ:"",matrixCat:"all",feed:{cat:"all",vendor:"all",imp:"all",open:"all",q:""},
+ lib:{cat:"all",open:"all",q:""},compare:[],tlCat:"all"};
+const stats=data.counts, headlines=store?data.headlines:SNAP.events;
+let fullBoards=!store, catalogReady=!store, indexReady=!store, termsReady=!store;
+let routing=0, drawing=0, actionId=0, brief=[], related=[], cards=new Map();
+const pageLimits={feed:50,timeline:7,watch:50,model:50};
+async function ensure(...keys){
+ if(!store)return;
+ await Promise.all(keys.map(async key=>{
+  if(key==="catalog"&&!catalogReady){
+   const d=await store.base();
+   SNAP.models=d.models; SNAP.vendors=d.vendors; data.products=d.products;
+   catalogReady=true;
+  }
+  if(key==="boards"&&!fullBoards){
+   const rows=await store.boards();
+   if(!fullBoards){state.boards=rows; SNAP.boards=rows; fullBoards=true}
+  }
+  if((key==="index"||key==="terms")&&!indexReady){
+   SNAP.events=await store.index();indexReady=true;
+  }
+  if(key==="terms"&&!termsReady){await store.search();termsReady=true}
+ }));
+}
+function boardCount(){return fullBoards?state.boards.length:stats.entries}
+function problem(err){
+ return '<p class="notice" role="alert">数据加载失败 · '+esc(err.message)+' <button type="button" class="btn2" data-retry>重试</button></p>';
+}
+function datesForBrief(){
+ const end=bj(Number.isFinite(Date.parse(SNAP.status.events))?SNAP.status.events:SNAP.snapshotAt).slice(0,10);
+ return [new Date(Date.parse(end)-6*864e5).toISOString().slice(0,10),end];
+}
+async function enter(){
+ const id=++routing;
+ ++actionId;
+ ++drawing;
+ const tab=state.tab, modelId=state.modelId, model=modelId!=null;
+ const keys=model?["catalog","boards"]:({
+   "Agent 与产品":["catalog"],"榜单":state.boardId?["catalog"]:[],"对比":["catalog","boards"],"模型库":["catalog"],
+   "动态":["index"],"时间线":["index"],"周简报":["catalog"],"关注":state.watch.length?["catalog","index"]:[]
+ }[tab]||[]);
+ if(!store||!keys.length){render();return}
+ const view=byId("view");
+ dismissTip();
+ document.body.classList.remove("overview","expanded");
+ drawTabs();
+ view.innerHTML='<p class="dim" role="status">正在读取资料…</p>';
+ try{
+  await ensure(...keys);
+  if(id!==routing)return;
+  if(!model&&tab==="榜单"&&state.boardId&&!fullBoards){
+    const rows=await store.boards(state.boardId);
+    if(id!==routing)return;
+    selectedRows=rows;
+  }
+  if(model){
+    const matches=await store.index(m=>m.models.includes(modelId));
+    if(id!==routing)return;
+    related=matches.filter(e=>e.modelIds.includes(modelId));
+  }else if(tab==="周简报"){
+    const [start,end]=datesForBrief();
+    const entries=await store.index(m=>m.month>=start.slice(0,7)&&m.month<=end.slice(0,7));
+    const rows=await store.details(entries.filter(e=>e.publishedDate>=start&&e.publishedDate<=end));
+    if(id!==routing)return;
+    brief=rows;
+  }
+  render();
+ }catch(err){
+  if(id===routing){
+   view.innerHTML=problem(err);
+   view.querySelector("[data-retry]").onclick=enter;
+  }
+ }
+}
+async function openDetail(kind,id){
+ const task=++actionId;
+ const title={story:"动态与来源",leader:"榜单",vendor:"厂商与产品"}[kind];
+ showPanel(title,'<p class="dim" role="status">正在读取资料…</p>');
+ try{
+  if(kind==="leader"){
+    await ensure("boards");
+    if(task===actionId&&panel.open)boardPanel(id);
+    return;
+  }
+  await ensure("catalog","index");
+  if(task!==actionId||!panel.open)return;
+   if(kind==="vendor"){vendorPanel(id.vendor,id.cat,true);return}
+  const ref=SNAP.events.find(e=>e.id===id);
+  if(!ref)throw Error("找不到对应动态");
+  const rows=SNAP.events.filter(e=>e.storyId===ref.storyId);
+  const values=store?await store.details(rows):rows;
+  if(task===actionId&&panel.open)showPanel(title,values.map(eventCard).join(""));
+ }catch(err){
+   if(task!==actionId||!panel.open)return;
+   showPanel(title,problem(err));
+   panel.querySelector("[data-retry]").onclick=()=>openDetail(kind,id);
+ }
+}
+function more(key,total){
+ const n=pageLimits[key];
+ return n>=total?"":'<div class="toolbar" style="justify-content:center;margin:16px"><button class="btn2" type="button" data-more="'+key+'">继续加载 · 已显示 '+n+' / '+total+(key==="timeline"?" 天":" 条")+'</button></div>';
+}
+async function fillCards(id){
+ const view=byId("view");
+ const slots=[...view.querySelectorAll("[data-card]")];
+ if(!slots.length)return;
+ const ids=new Set(slots.map(el=>Number(el.dataset.card)));
+ try{
+  const subset=state.modelId==null?SNAP.events:related;
+  const rows=await store.details(subset.filter(e=>ids.has(e.id)));
+  if(id!==drawing)return;
+  cards=asIndex(rows,"动态",true);
+  for(const el of slots)el.outerHTML=eventCard(cards.get(Number(el.dataset.card)));
+ }catch(err){
+  if(id!==drawing)return;
+  slots[0].outerHTML=problem(err);
+  for(const el of slots.slice(1))el.remove();
+  view.querySelector("[data-retry]").onclick=render;
+ }
+}
+async function exportJSON(button){
+ const text=button.textContent;
+ button.disabled=true;button.textContent="正在合并…";
+ try{
+  const result=store?await store.exportAll():data;
+  download("radar.json",JSON.stringify(result,null,2)+"\n","application/json");
+ }catch(err){
+  showPanel("下载失败",problem(err));
+  const retry=panel.querySelector("[data-retry]");
+  retry.onclick=()=>exportJSON(retry);
+ }finally{button.disabled=false;button.textContent=text}
+}
+
+function models(){return SNAP.models.concat(state.custom).filter(function(m){return state.hidden.indexOf(m.id)<0})}
+function vendorById(id){return SNAP.vendors.filter(function(v){return v.id===id})[0]}
+function modelById(id){return models().filter(function(m){return m.id===id})[0]}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function bj(iso){return new Date(Date.parse(iso)+8*3600000).toISOString().slice(0,16).replace("T"," ")}
+function fmtTime(iso){if(!iso||!Number.isFinite(Date.parse(iso)))return"未更新";const t=bj(iso);return Number(t.slice(5,7))+"/"+Number(t.slice(8,10))+t.slice(10)}
+function eventCount(){if(store)return stats.byModel;const counts={};for(const e of SNAP.events)for(const id of e.modelIds)counts[id]=(counts[id]||0)+1;return counts}
+function boardHit(){if(!fullBoards)return stats.onBoard;const hits={};for(const row of state.boards)if(row.matchedModelId!=null&&row.rank>0)hits[row.matchedModelId]=1;return hits}
+function catTag(k){if(!k)return"";return '<span class="cat-tag" style="color:'+catColor(k)+'"><i style="background:'+catColor(k)+'"></i>'+esc(catLabel(k))+"</span>"}
+function modelBtn(m,extra,displayName){return '<button type="button" class="model-link" data-model="'+m.id+'" style="color:'+catColor(m.category)+'" aria-label="'+esc(m.name)+"，"+esc(catLabel(m.category))+"，"+esc((OPEN[m.openWeights]||"未知"))+'，查看详情">'+esc(displayName||m.name)+(m.openWeights==="partial"?' <span class="xs">（拟开放）</span>':"")+(extra||"")+"</button>"}
+function isWatch(kind,id){return state.watch.some(function(w){return w.kind===kind&&w.refId===id})}
+function toggleWatch(kind,id){state.watch=isWatch(kind,id)?state.watch.filter(function(w){return!(w.kind===kind&&w.refId===id)}):state.watch.concat([{kind:kind,refId:id}]);lsSet("llm-board-watch",state.watch);render()}
+function go(tab,modelId){
+ if(modelId==null){state.boardId=null;state.agentId=null}
+ state.tab=tab;state.modelId=modelId==null?null:modelId;
+ var h=modelId!=null?"#model/"+modelId:tab==="总览"&&expanded?"#names":tab==="Agent 与产品"?"#agents":"#"+encodeURIComponent(tab);
+ if(location.hash!==h){try{history.pushState(null,"",h)}catch{location.hash=h}}window.scrollTo(0,0);enter()}
+function fromHash(){if(panel.open)panel.close();var h;try{h=decodeURIComponent(location.hash.slice(1))}catch{h=""}
+ state.boardId=null;state.agentId=null;
+ if(h==="agents"||h==="Agent 与产品"||h.startsWith("agent/")){
+  state.agentId=h.startsWith("agent/")?h.slice(6):null;
+  state.tab="Agent 与产品";state.modelId=null;
+  window.scrollTo(0,0);enter();return;
+ }
+ if(h.startsWith("board/")){
+  state.boardId=h.slice(6);state.tab="榜单";state.modelId=null;
+  window.scrollTo(0,0);enter();return;
+ }
+ if(h.indexOf("model/")===0){var id=Number(h.slice(6));if(modelById(id)){state.modelId=id;enter();return}}
+ expanded=h==="names"; state.tab=TABS.includes(h)?h:TABS[0]; state.modelId=null; enter()}
+window.addEventListener("hashchange",fromHash);
+
+/* ---------- views ---------- */
+/* Single-screen overview. Data is projected from the same normalized snapshot as the detail tabs. */
+let expanded=false, weightFilter = "all", newsFilter = "all";
+const shortCat={lang:"语言",image:"图像",audio:"音频","3d":"3D",video:"视频",world:"世界",agent:"Agent"};
+const panel = byId("overview-panel"), tip = byId("overview-tip");
+const activeModels=()=>models().filter(m=>weightFilter==="all"||m.openWeights===weightFilter);
+const byCategory=(items,key)=>items.filter(m=>m.category===key);
+const timedStories=()=>headlines.filter(e=>!e.effectiveOnly&&e.publishedDate<=bj(SNAP.snapshotAt).slice(0,10));
+function stories(){
+ const seen=new Set();
+ return timedStories().filter(e=>{
+   if(newsFilter==="all"?e.importance!=="high":e.category!==newsFilter)return false;
+   if(seen.has(e.storyId))return false;
+   seen.add(e.storyId);return true;
+ });
+}
+function rankings(){
+ const byBoard=new Map();
+ for(const r of state.boards){
+  if(!byBoard.has(r.boardId)) byBoard.set(r.boardId,[]);
+  byBoard.get(r.boardId).push(r);
+ }
+ const order=[...new Set(["gamebench","arena","higgsfield",...Object.keys(SRC)])];
+ return [...byBoard.values()].map(group=>group.sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity)))
+   .sort((a,b)=>order.indexOf(a[0].source)-order.indexOf(b[0].source));
+}
+const icons={
+ vendors:'<path d="M3 21h18M5 21V4l9-2v19M14 8h5v13M8 7h2M8 11h2M8 15h2"/>',
+ models:'<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
+ products:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3m-2 0h4M8.5 12v3m7-3v3"/>',
+ news:'<path d="M6 19V4h15v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9h3m4 0h7m-7 4h7m-7 4h4"/>',
+ boards:'<path d="M4 21V10h5v11m0 0V4h6v17m0 0v-8h5v8M2 21h20"/>'
+};
+function kpis(groups){
+ const ms=models(),open=ms.filter(m=>m.openWeights==="open").length;
+ const domestic=SNAP.vendors.filter(v=>v.region==="cn").length;
+ const news=SNAP.events, products=data.products||[];
+ const counts=[
+  ["vendors","跟踪厂商",SNAP.vendors.length,"国内 "+domestic+" · 海外 "+(SNAP.vendors.length-domestic),"厂商"],
+  ["models","模型档案",ms.length,"开放权重 "+open+" 个","模型库"],
+  ["products","Agent 与产品",products.length,new Set(products.map(p=>p.category)).size+" 个方向","Agent 与产品"],
+  ["news","产业动态",stats?.events??news.length,(stats?.stories??new Set(news.map(e=>e.storyId)).size)+" 个主题","动态"],
+  ["boards","跟踪榜单",groups.length,boardCount()+" 条记录","榜单"]
+ ];
+ return '<section class="ov-kpis" aria-label="覆盖范围">'+counts.map(([id,label,n,detail,tab])=>
+  '<button class="ov-kpi" type="button" '+(tab?'data-tab="'+tab+'"':'data-ov="products"')+'>'+
+  '<i><svg viewBox="0 0 24 24">'+icons[id]+'</svg></i><div><span>'+label+'</span><div class="ov-count"><b>'+n+'</b><small>'+detail+'</small></div></div></button>').join("")+'</section>';
+}
+function segment(key,choices,selected){
+ return '<div class="ov-segment">'+choices.map(([value,label])=>'<button type="button" data-'+key+'="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>').join("")+'</div>';
+}
+const jump=(tab,name="全部")=>'<button type="button" class="ov-more" data-tab="'+tab+'">'+name+' <span>→</span></button>';
+function cell(mine,vid,key){
+ const group=byCategory(mine,key);
+ if(!group.length)return '<span class="ov-empty">·</span>';
+ const label=group.map(m=>m.name).join("、");
+ return '<button class="ov-cell" style="--ink:'+catColor(key)+';--tint:'+Math.min(29,8+group.length*4)+'%" data-vendor="'+vid+'" data-kind="'+key+'" aria-label="'+esc(vendorById(vid).name+" "+catLabel(key)+" "+group.length+" 项")+'" data-tip="'+esc(label)+'">'+group.length+'</button>';
+}
+function matrixProducts(){
+ return weightFilter==="all"?(data.products||[]).filter(p=>p.vendorId&&p.sourceCheckedOn).map(p=>({...p,category:"agent"})):[];
+}
+function overviewMatrix(){
+ const pool=activeModels().concat(matrixProducts());
+ function region(key,title){
+  const vs=SNAP.vendors.filter(v=>v.region===key);
+  const ids=new Set(vs.map(v=>v.id));
+  const all=pool.filter(m=>ids.has(m.vendorId));
+  const rows=vs.map(v=>{
+   const mine=all.filter(m=>m.vendorId===v.id);
+   const attrs=' data-vendor="'+v.id+'" data-tip="'+esc(mine.map(m=>m.name).join("、")||"当前筛选下无匹配项")+'"';
+   return '<div class="ov-tr"><button class="ov-name"'+attrs+'>'+esc(v.name)+'</button>'+
+    CATS.map(([k])=>cell(mine,v.id,k)).join("")+'<button class="ov-total"'+attrs+' aria-label="'+esc(v.name)+'全部模型与 Agent">'+mine.length+'</button></div>';
+  });
+  const maxRows=Math.max(...["cn","global"].map(region=>SNAP.vendors.filter(v=>v.region===region).length),1);
+  while(rows.length<maxRows)rows.push('<div class="ov-blank"></div>');
+  const th=CATS.map(([k,l])=>'<span data-tip="'+esc(k==="agent"?"Agent 模型及已关联的产品":l)+'" data-short="'+esc(k==="3d"?"3D":(shortCat[k]||l)[0])+'" style="--ink:'+catColor(k)+'">'+esc(shortCat[k]||l)+'</span>').join("");
+  const totals=CATS.map(([k])=>'<span>'+byCategory(all,k).length+'</span>').join("");
+  return '<div class="ov-region"><div class="ov-tr ov-columns"><b>'+title+' <em>'+vs.length+'</em></b>'+th+'<span>合计</span></div>'+
+    '<div class="ov-rows" style="--n:'+maxRows+'">'+rows.join("")+'</div>'+
+    '<div class="ov-tr ov-sum"><b>合计</b>'+totals+'<span>'+all.length+'</span></div></div>';
+ }
+ const mini=innerWidth<720?'<div class="ov-mini">'+SNAP.vendors.map(v=>{
+    const n=pool.filter(m=>m.vendorId===v.id).length;
+    return '<button type="button" data-vendor="'+v.id+'" aria-label="'+esc(v.name+' · '+n+' 项')+'"'+(!n?' disabled':'')+'>'+esc(v.name)+'<em>'+n+'</em></button>'
+  }).join("")+'</div>':"";
+ return '<section class="ov-box ov-matrix"><div class="ov-hd"><h2>厂商与模型分布</h2><small>含 Agent 产品</small>'+
+ segment("weight",[["all","全部"],["open","开放权重"],["closed","闭源"],["partial","拟开放"]],weightFilter)+
+ '<button type="button" class="ov-more" data-ov="expand">展开模型名 ↗</button>'+'</div><div class="ov-halves">'+region("cn","国内厂商")+region("global","海外厂商")+'</div>'+mini+'</section>';
+}
+function boardLabel(r){
+ const map={gamebench:"游戏开发",hf_models:"HF 模型",hf_spaces:"HF Spaces",github:"GitHub 日榜",github_search:"GitHub 活跃",higgsfield:"Higgsfield",arena:"Arena"};
+ if(r.source==="gamebench")return "3D 游戏开发";
+ const name=map[r.source]||SRC[r.source]||r.source;
+ const category=r.board.match(/（([^）]+)）/)?.[1] || r.board.replace(/榜$/,"");
+ return [name,category].filter(Boolean).join(" · ");
+}
+function leaderMetric(row){
+ if(row.source==="gamebench")return row.metrics.overall.toFixed(2);
+ const s=row.metric.split(" · ")[0].replace(/（.*?）/,"").replace(/^(Arena 分|分|得分) /,"");
+ return s.replace("今日 +","+").replace(" stars"," ★");
+}
+function overviewLeaders(groups){
+ const rows=groups.map(group=>{
+  const best=group[0], label=boardLabel(best);
+  const name=best.source.startsWith("hf_")?best.name.split("/").pop():best.name;
+  return '<button type="button" class="ov-rank" data-leader="'+esc(best.boardId)+'" data-tip="'+esc(label+"  /  "+best.name+"  ·  "+best.metric)+'">'+
+    '<span><i style="background:'+catColor(best.category||"lang")+'"></i>'+esc(label)+'</span><b class="'+(name.length>25?"ov-long":"")+'">'+esc(best.rank?name:"暂无排名")+'</b>'+
+    '<strong>'+esc(best.rank?leaderMetric(best):"—")+'</strong></button>';
+ }).join("");
+ return '<section class="ov-box ov-leaders"><div class="ov-hd"><h2>各榜榜首</h2><small>按各榜原始口径展示</small>'+jump("榜单","完整榜单")+'</div>'+
+ '<div class="ov-rank ov-head"><span>榜单</span><span>模型 / 项目</span><span>指标</span></div><div class="ov-ranks">'+(rows||'<p class="dim">暂无榜单</p>')+'</div></section>';
+}
+function overviewNews(){
+ const n=storyCount(), list=stories().slice(0,n);
+ return '<section class="ov-box ov-news"><div class="ov-hd"><h2>重点动态</h2>'+
+   segment("news",[["all","重点"],["agent","Agent"],["world","交互世界"]],newsFilter)+jump("动态")+'</div>'+
+   '<div class="ov-stories">'+(list.map(e=>'<button type="button" data-story="'+e.id+'" data-tip="'+esc(e.title+" · "+e.conclusion)+'">'+
+   '<time>'+esc(e.publishedDate.slice(5).replace("-","/"))+'</time><span style="--ink:'+catColor(e.category)+'">'+esc(TYPE[e.eventType])+'</span><b>'+esc(e.title)+'</b></button>').join("")||'<p class="dim">暂无动态</p>')+'</div></section>';
+}
+function storyCount(){
+ const w=window.innerWidth,h=window.innerHeight;
+ if(w<720)return 3;
+ if(w<1000&&h>=820)return 7;
+ return h>=980?8:h>=850?6:h>=715?5:h>=630?4:3;
+}
+function setExpanded(value){
+ expanded=value;
+ const hash=value?"#names":"#"+encodeURIComponent("总览");
+ try{history.replaceState(null,"",hash)}catch{location.hash=hash}
+ window.scrollTo(0,0);render();
+}
+function fullNameMatrix(){
+ const pool=activeModels(),legend=CATS.map(([key,label])=>'<span style="--ink:'+catColor(key)+'">'+esc(label)+'</span>').join("");
+ function group(region,title){
+  const vs=SNAP.vendors.filter(v=>v.region===region);
+  const rows=vs.map(v=>{
+    const mine=pool.filter(m=>m.vendorId===v.id);
+    if(!mine.length)return "";
+    const buttons=mine.map(m=>'<button type="button" data-model="'+m.id+'" data-tip="'+esc(v.name+" · "+catLabel(m.category)+" · "+(OPEN[m.openWeights]||"未知"))+'" style="--ink:'+catColor(m.category)+'">'+esc(m.name)+'</button>').join("");
+    return '<div class="ov-name-line"><button data-vendor="'+v.id+'">'+esc(v.name)+'</button><div>'+buttons+'</div></div>';
+  });
+  return '<div class="ov-name-region"><b>'+title+' · '+rows.filter(Boolean).length+' 家</b><div class="ov-name-list">'+(rows.join("")||'<p class="dim">没有符合条件的模型</p>')+'</div></div>';
+ }
+ return '<section class="ov-box ov-expanded"><div class="ov-hd"><h2>模型名称 <span class="dim">'+pool.length+'</span></h2><div class="ov-key">'+legend+'</div>'+
+  segment("weight",[["all","全部"],["open","开放权重"],["closed","闭源"],["partial","拟开放"]],weightFilter)+
+  '<button type="button" class="ov-more" data-ov="collapse">← 返回总览</button></div><div class="ov-name-groups">'+group("cn","国内厂商")+group("global","海外厂商")+'</div></section>';
+}
+function fitModelNames(){
+ const grid=document.querySelector(".ov-name-groups");
+ if(!grid||innerWidth<720)return;
+ const slots=[...grid.querySelectorAll(".ov-name-list")];
+ for(let n=Math.max(11,Math.min(20,Math.floor(innerWidth/83)));n>=11;n-=0.5){
+  grid.style.setProperty("--names",n+"px");
+  if(slots.every(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1))break;
+ }
+}
+function viewOverview(){
+ if(expanded)return fullNameMatrix();
+ const groups=rankings();
+ return kpis(groups)+'<div class="ov-layout">'+overviewMatrix()+'<div class="ov-side">'+overviewLeaders(groups)+overviewNews()+'</div></div>';
+}
+function dismissTip(){tip.hidden=true;tip.textContent=""}
+function showPanel(title,body){
+ dismissTip();
+ byId("panel-title").textContent=title;
+ byId("panel-body").innerHTML=body;
+ byId("panel-body").scrollTop=0;
+ if(!panel.open)panel.showModal();
+}
+function productMatches(p,q){
+ return [p.name,p.vendorLabel,p.category,p.summary,...p.targetUsers||[],...Object.values(p.gameApplications||{}).flatMap(a=>[a.task,a.deliverable]),SNAP.taxonomy.productTypes[p.category],...(p.aliases||[]),...(p.capabilities||[]),
+  ...(p.gameStages||[]).map(s=>SNAP.taxonomy.gameStages?.[s]),...(p.benchmarkIds||[]).map(id=>boardInfo.get(id)?.provider)].join(" ").toLowerCase().includes(q);
+}
+function productList(list){
+ return list.map(p=>{
+  const ref=SNAP.events.find(e=>e.productIds.includes(p.id));
+  const names=p.modelIds.map(modelById).filter(Boolean);
+  const on=isWatch("product",p.id);
+  const badges=(p.benchmarkIds||[]).map(k=>'<a class="agent-bench" href="#board/'+encodeURIComponent(k)+'">'+esc(boardInfo.get(k)?.provider||k)+' →</a>').join("");
+  return '<div class="ov-item product-item"><div class="product-line"><a class="agent-link" href="'+esc(agentLink(p))+'"><b>'+esc(p.name)+'</b> ↗</a><button class="agent-watch" data-watch-product="'+esc(p.id)+'" aria-pressed="'+on+'">'+(on?'已关注':'＋ 关注')+'</button></div>'+
+   '<div class="meta">'+esc([p.vendorLabel||vendorById(p.vendorId)?.name,SNAP.taxonomy.productTypes[p.category],...(p.capabilities||[])].filter(Boolean).join(" · "))+'</div>'+
+   '<div class="product-line small">'+badges+names.map(m=>modelBtn(m)).join(" ")+(ref?'<button class="agent-link" data-story="'+ref.id+'">相关动态 →</button>':'')+
+   (p.url?'<a class="ov-more" target="_blank" rel="noreferrer" href="'+esc(safeLink(p.url))+'">来源 ↗</a>':'<span class="xs dim">原始样例 · 待核实</span>')+'</div></div>';
+ }).join("")||'<p class="dim">暂无匹配的产品</p>';
+}
+const agentTypes={
+ coding:["code","lang"],engine:["model","image"],testing:["test","audio"],"game-creation":["game","agent"],
+ runtime:["agent","world"],prototype:["space","image"],personal:["text","agent"],
+ "computer-use":["desktop","lang"],interactive:["voice","video"]
+};
+const agentMarks={
+ test:"M9 4H5v17h14V4h-4M9 2h6v4H9zM8 13l3 3 5-6",
+ desktop:"M2 4h20v13H2zM8 21h8m-4-4v4m-3-14 8 4-4 1-1 4z",
+ voice:"M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"
+};
+const stageLabels=SNAP.taxonomy.gameStages||{};
+const typeLabels=SNAP.taxonomy.productTypes||{};
+const agentLink=p=>"#agent/"+encodeURIComponent(p.id);
+const agentVendor=p=>p.vendorLabel||vendorById(p.vendorId)?.name||"";
+const agentStageNames=p=>(p.gameStages||[]).map(k=>stageLabels[k]||k);
+function agentSymbol(p){
+ const [icon]=agentTypes[p.category]||["agent"];
+ return '<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+(agentMarks[icon]||marks[icon])+'"/></svg></i>';
+}
+function agentTone(p){return catColor(agentTypes[p.category]?.[1]||"agent")}
+function agentIntro(p){return p.summary||p.capabilities?.join(" · ")||"暂无产品简介"}
+function agentTile(p){
+ const watched=isWatch("product",p.id);
+ const label=[agentVendor(p),typeLabels[p.category]].filter(Boolean).join(" · ");
+ return '<a class="board-tile agent-tile" href="'+esc(agentLink(p))+'" style="--tone:'+agentTone(p)+'">'+
+  '<div class="tile-label">'+agentSymbol(p)+'<div><small>'+esc(label)+'</small><strong>'+esc(p.name)+'</strong></div><span class="tile-link" aria-hidden="true">→</span></div>'+
+  '<p>'+esc(agentIntro(p))+'</p><div class="tile-foot">'+
+  agentStageNames(p).map(s=>'<span>'+esc(s)+'</span>').join("")+
+  (watched?'<b>已关注</b>':p.benchmarkIds?.length?'<b title="3DGameAgentBench 参评工具">3D 游戏评测</b>':'')+'</div></a>';
+}
+function agentDirectory(){
+ const all=data.products||[],f=state.agents;
+ const kinds=[["all","全部类型"],["benchmark","3DGameAgentBench"],["games","游戏专项"],["mine","我的关注"],
+  ...Object.entries(typeLabels).filter(([k])=>all.some(p=>p.category===k))];
+ const query=f.q.trim().toLowerCase();
+ const scope=all.filter(p=>productMatches(p,query)&&(f.type==="all"||p.category===f.type||
+  f.type==="benchmark"&&p.benchmarkIds?.length||f.type==="mine"&&isWatch("product",p.id)||
+  f.type==="games"&&["engine","game-creation","testing","runtime"].includes(p.category)));
+ const byStage=k=>scope.filter(p=>k==="all"||p.gameStages?.includes(k));
+ const list=byStage(f.stage);
+ const tabs=[["all","全部环节"],...Object.entries(stageLabels)].map(([k,label])=>{
+  const n=byStage(k).length;
+  return '<button type="button" data-stage="'+esc(k)+'" aria-pressed="'+(f.stage===k)+'">'+esc(label)+' <span>'+n+'</span></button>';
+ }).join("");
+ return '<div class="board-heading agent-heading"><h2>Agent 与产品</h2><span>'+list.length+' / '+all.length+' 项</span>'+
+  '<div class="agent-tools"><input type="search" id="product-q" aria-label="搜索产品" placeholder="搜索产品、引擎或用途" value="'+esc(f.q)+'">'+
+  '<select id="product-type" aria-label="产品类别">'+kinds.map(([k,l])=>'<option value="'+esc(k)+'"'+(f.type===k?' selected':'')+'>'+esc(l)+'</option>').join("")+'</select></div></div>'+
+  '<div class="stage-tabs" role="group" aria-label="按游戏生产环节筛选">'+tabs+'</div>'+
+  (list.length?'<div class="board-catalog product-grid">'+list.map(agentTile).join("")+'</div>':
+   '<div class="notice">'+(f.type==="mine"&&!all.some(p=>isWatch("product",p.id))?"在产品详情页点击「关注」，即可加入个人列表。":"没有匹配的产品。")+' <button class="btn2" id="reset-agents">清空筛选</button></div>');
+}
+function agentPage(){
+ if(!state.agentId)return agentDirectory();
+ const p=(data.products||[]).find(p=>p.id===state.agentId);
+ const back='<a class="back-boards" href="#agents">← Agent 与产品</a>';
+ if(!p)return back+'<p class="notice">当前快照中没有这项产品。</p>';
+ const active=isWatch("product",p.id);
+ const applications=(p.gameStages||[]).map(k=>{
+   const a=p.gameApplications?.[k];
+   return '<section class="stage-row"><h4>'+esc(stageLabels[k]||k)+'</h4><div><p>'+esc(a?.task||"待补充具体用法")+'</p>'+
+     (a?.deliverable?'<div class="deliverable"><b>交付物</b>'+esc(a.deliverable)+'</div>':'')+'</div></section>';
+ }).join("");
+ const models=(p.modelIds||[]).map(modelById).filter(Boolean);
+ const info=(title,value)=>value?'<dt>'+title+'</dt><dd>'+value+'</dd>':"";
+ const source=p.url?'<a target="_blank" rel="noreferrer" href="'+esc(safeLink(p.url))+'">'+esc(new URL(p.url).hostname)+' ↗</a>':"";
+ const links=(p.benchmarkIds||[]).map(k=>'<a class="agent-bench" href="#board/'+encodeURIComponent(k)+'">'+esc(boardInfo.get(k)?.provider||k)+' →</a>').join(" ");
+ return '<article class="agent-profile" style="--tone:'+agentTone(p)+'">'+back+
+  '<div class="tile-label agent-title">'+agentSymbol(p)+'<div><small>'+esc([agentVendor(p),typeLabels[p.category]].filter(Boolean).join(" · "))+'</small><h1>'+esc(p.name)+'</h1></div>'+
+   '<button class="agent-watch" data-watch-product="'+esc(p.id)+'" aria-pressed="'+active+'">'+(active?"已关注":"＋ 关注")+'</button></div>'+
+  '<p class="agent-lead">'+esc(agentIntro(p))+'</p>'+
+  '<div class="agent-columns"><div><section class="card application-list"><h3>游戏生产环节</h3><p class="small dim">以下为建议用法，尚未进行团队实测。</p>'+
+   (applications||'<p class="dim">暂未归类</p>')+
+   (p.validationTip?'<section class="agent-check"><h4>验收建议</h4><p>'+esc(p.validationTip)+'</p></section>':'')+'</section>'+
+   '<div id="agent-related" aria-live="polite"></div></div>'+
+   '<aside class="card agent-facts"><h3>产品资料</h3><dl>'+
+   info("适用角色",esc(p.targetUsers?.join("、")))+info("主要能力",esc(p.capabilities?.join("、")))+info("其他名称",esc(p.aliases?.join("、")))+
+   info("关联模型",models.map(m=>modelBtn(m)).join(" "))+info("相关评测",links)+info("资料来源",source)+info("来源核对日期",esc(p.sourceCheckedOn))+
+   '</dl></aside></div></article>';
+}
+// Keep the profile readable even if one of the optional archives is missing.
+async function agentRelated(){
+ const target=byId("agent-related");
+ if(!target)return;
+ const p=data.products.find(x=>x.id===state.agentId);
+ target.innerHTML='<p class="small dim">正在查找相关记录…</p>';
+ try{
+  const [batches,items]=await Promise.all([
+   fullBoards?[state.boards]:Promise.all((p.benchmarkIds||[]).map(id=>store.boards(id))),
+   store?store.index(m=>!m.products||m.products.includes(p.id)):SNAP.events
+  ]);
+  if(!target.isConnected)return;
+  const scores=batches.flat().filter(r=>r.boardId==="gamebench"&&r.productId===p.id).sort((a,b)=>a.rank-b.rank);
+  const events=items.filter(e=>e.productIds.includes(p.id));
+  const refs=store?await store.details(events):events;
+  if(!target.isConnected)return;
+  const seen=new Set();
+  const topics=refs.filter(e=>{
+   if(seen.has(e.storyId))return false;
+   seen.add(e.storyId);
+   return true;
+  });
+  const table=scores.length?'<div class="board-heading"><h3>3DGameAgentBench</h3><a class="agent-bench" href="#board/gamebench">完整榜单 →</a></div>'+
+   '<p class="small dim">公开评测按模型与 Agent 的组合计分，名次来自完整榜单。</p>'+
+   '<div class="board-scroll" tabindex="0"><table class="board rank-table game-table"><thead><tr><th>名次</th><th>模型</th><th>总体模块分</th><th>早期需求</th><th>末轮需求</th></tr></thead><tbody>'+
+   scores.map(r=>'<tr><td class="rank-num">'+esc(r.rank)+'</td><td>'+esc(r.name)+'</td>'+["overall","earlierModule","finalModule"].map(k=>'<td class="score">'+(Number.isFinite(r.metrics[k])?r.metrics[k].toFixed(2):"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':"";
+  target.innerHTML=table+(topics.length?'<h3 class="sec">相关动态</h3>'+topics.map(e=>'<button class="ov-item" data-story="'+e.id+'"><time class="xs dim">'+esc(e.publishedDate)+'</time>'+esc(e.title)+'</button>').join(""):"");
+ }catch(err){
+   if(!target.isConnected)return;
+   target.innerHTML=problem(err);
+   target.querySelector("[data-retry]").onclick=agentRelated;
+ }
+}
+
+function vendorPanel(id,cat,loaded=false){
+ const relatedProducts=(!cat||cat==="agent")?matrixProducts().filter(p=>p.vendorId===id):[];
+ if(relatedProducts.length&&!loaded){openDetail("vendor",{vendor:id,cat});return}
+ const productIds=new Set(relatedProducts.map(p=>p.id));
+ const v=vendorById(id), items=activeModels().filter(m=>m.vendorId===id && (!cat||cat===m.category));
+ showPanel(v.name+" · "+(cat?catLabel(cat):"全部类别"),'<div class="small dim">'+(weightFilter==="all"?"全部权重状态":esc(OPEN[weightFilter]))+" · "+items.length+' 个模型'+(productIds.size?" · "+productIds.size+" 个 Agent 产品":"")+'</div>'+
+ items.map(m=>'<div class="ov-item">'+catTag(m.category)+' '+modelBtn(m)+'<span class="dim small">'+esc(OPEN[m.openWeights]||"未知")+'</span></div>').join("")+
+ (productIds.size?productList(data.products.filter(p=>productIds.has(p.id))):"")+
+ (cat?'<button data-vendor="'+id+'" class="btn2">查看这家厂商的其他类别</button>':""));
+}
+function boardPanel(id){
+ const rows=rankings().find(g=>g[0].boardId===id);
+ if(!rows)return;
+ showPanel(boardLabel(rows[0]),'<a class="back-boards" href="#board/'+encodeURIComponent(id)+'">查看完整榜单 →</a><p class="small dim">采集时间 '+esc(bj(rows[0].batchAt))+'（北京时间）</p>'+
+ rows.map(r=>{
+   const model=modelById(r.matchedModelId);
+   return '<div class="ov-item"><span class="mono dim">'+(r.rank||"—")+'</span>'+
+   (model?modelBtn(model,"",r.name):'<b>'+esc(r.name)+'</b>')+delta(r)+
+   '<a target="_blank" class="ov-more" rel="noreferrer" href="'+esc(r.url)+'">来源 ↗</a><div class="ov-sub">'+esc(r.metric)+(r.extra?" · "+esc(r.extra):"")+'</div></div>';
+ }).join(""));
+}
+function overviewSearch(){
+ showPanel("搜索雷达",'<input type="search" autocomplete="off" id="ov-query" placeholder="厂商、模型、产品或动态" aria-label="搜索雷达"><div id="ov-results"></div>');
+ const input=byId("ov-query"),result=byId("ov-results");
+ async function run(){
+  const q=input.value.trim().toLowerCase();
+  const includes=(...a)=>a.join(" ").toLowerCase().includes(q);
+  if(!q){result.innerHTML='<p class="dim small">输入名称或关键词，按 Esc 关闭。</p>';return}
+  if(!termsReady){
+    result.innerHTML='<p class="dim" role="status">正在检索历史动态…</p>';
+    try{await ensure("catalog","terms")}
+    catch(err){result.innerHTML=problem(err);result.querySelector("[data-retry]").onclick=run;return}
+    if(!input.isConnected||input.value.trim().toLowerCase()!==q)return;
+  }
+  const vs=SNAP.vendors.filter(v=>includes(v.name,...v.aliases||[]));
+  const ms=models().filter(m=>includes(m.name,vendorById(m.vendorId)?.name));
+  const ps=(data.products||[]).filter(p=>productMatches(p,q));
+  const es=SNAP.events.filter(e=>includes(e.title,e.conclusion,e.modelName,e.vendorName));
+  function section(label,items,body){return items.length?'<h3 class="sec">'+label+' · '+items.length+'</h3>'+body:""}
+  result.innerHTML=section("厂商",vs,vs.map(v=>'<button class="btn2" data-vendor="'+v.id+'">'+esc(v.name)+'</button>').join(" "))+
+    section("模型",ms,ms.map(m=>modelBtn(m)).join("　"))+section("产品",ps,productList(ps))+
+    section("动态",es,es.map(e=>'<button class="ov-item" data-story="'+e.id+'">'+esc(e.title)+'</button>').join(""))||'<p>没有匹配的资料。</p>';
+ }
+ input.addEventListener("input",run);run();input.focus();
+}
+function overviewInfo(){
+ showPanel("数据快照",'<p>'+esc(byId("snap-line").textContent)+'</p><p class="small">'+esc(byId("stats-line").textContent)+'</p><p class="small">'+esc(byId("source-line").textContent)+'</p><p class="small dim">'+esc(data.meta.note||"")+'</p><p class="small">'+esc(byId("refresh-msg").textContent)+'</p>');
+}
+byId("snapshot-info").textContent=(data.meta.verification==="imported"?"样例快照":"数据快照")+"  "+bj(SNAP.snapshotAt);
+byId("panel-close").onclick=()=>panel.close();
+panel.addEventListener("click",e=>{
+ if(e.target.closest("[data-model],[data-tab],a[href^='#board/'],a[href^='#agent/']"))panel.close();
+ if(e.target===panel){
+   const r=panel.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+ }
+});
+byId("ov-refresh").onclick=()=>byId("refresh-btn").click();
+function statusSync(){
+ const button=byId("ov-refresh"), msg=byId("refresh-msg").textContent;
+ button.disabled=byId("refresh-btn").disabled;
+ button.querySelector("span").textContent=button.disabled?"刷新中…":"刷新榜单";
+ if(msg && !button.disabled && document.body.classList.contains("overview")){
+  byId("snapshot-info").textContent="查看刷新结果";
+  byId("snapshot-info").title=msg;
+  if(!panel.open)overviewInfo();
+ }
+}
+const refreshObserver=new MutationObserver(statusSync);
+refreshObserver.observe(byId("refresh-btn"),{attributes:true,attributeFilter:["disabled"]});
+const full=byId("fullscreen");
+if(!document.fullscreenEnabled) full.hidden=true;
+full.onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{showPanel("全屏","<p>浏览器未允许网页全屏。可以按 F11 进入浏览器全屏。</p>")}
+};
+document.addEventListener("fullscreenchange",()=>{
+ full.title=document.fullscreenElement?"退出全屏":"进入全屏";
+ full.setAttribute("aria-label",full.title);
+ full.querySelector("path").setAttribute("d",document.fullscreenElement?"M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4":"M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4");
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  dismissTip();
+  if(expanded&&!panel.open&&document.body.classList.contains("overview")){setExpanded(false)}
+ }
+ if(e.key==="/"&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!panel.open&&document.body.classList.contains("overview")){
+  e.preventDefault();overviewSearch();
+ }
+});
+document.addEventListener("click",e=>{
+ const watch=e.target.closest("[data-watch-product]");
+ if(watch){
+  const id=watch.dataset.watchProduct;
+  toggleWatch("product",id);
+  if(watch.isConnected){
+   watch.setAttribute("aria-pressed",isWatch("product",id));
+   watch.textContent=isWatch("product",id)?"已关注":"＋ 关注";
+  }
+  return;
+ }
+ const agent=e.target.closest("[data-agent]");
+ if(agent){location.hash="agent/"+encodeURIComponent(agent.dataset.agent);return}
+ const t=e.target.closest("[data-ov],[data-weight],[data-news],[data-vendor],[data-story],[data-leader]");
+ if(!t)return;
+ const d=t.dataset;
+ if(d.ov==="expand"||d.ov==="collapse"){setExpanded(d.ov==="expand")}
+ if(d.weight){weightFilter=d.weight;render()}
+ if(d.news){newsFilter=d.news;render()}
+ if(d.vendor)vendorPanel(+d.vendor,d.kind);
+ if(d.story)openDetail("story",+d.story);
+ if(d.leader)openDetail("leader",d.leader);
+ if(d.ov==="products")go("Agent 与产品");
+ if(d.ov==="search")overviewSearch();
+ if(d.ov==="info")overviewInfo();
+ if(d.ov==="download")showPanel("下载看板",'<p>离线使用请下载两个文件，打开 HTML 后选择完整 JSON。分片部署请保留整个 data 目录。</p><div class="toolbar"><button type="button" class="btn2" id="export-html">下载 index.html</button><button type="button" class="btn" id="export-data">下载 radar.json</button></div>');
+ if(d.ov==="download"){
+  byId("export-html").onclick=()=>byId("download-btn").click();
+  byId("export-data").onclick=e=>exportJSON(e.currentTarget);
+ }
+});
+function pointTip(e){
+ const t=e.target.closest("[data-tip]");
+ if(!t||panel.open||e.pointerType==="touch")return;
+ tip.textContent=t.dataset.tip;tip.hidden=false;
+ const r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+"px";
+ tip.style.top=(r.top>h+12?r.top-h-6:r.bottom+6)+"px";
+}
+byId("view").addEventListener("pointerover",pointTip);
+byId("view").addEventListener("pointerout",dismissTip);
+byId("view").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))pointTip(e)});
+byId("view").addEventListener("focusout",dismissTip);
+window.addEventListener("scroll",dismissTip,{passive:true});
+let lastN=storyCount(), narrow=innerWidth<720;
+window.addEventListener("resize",()=>{
+ dismissTip();
+ const count=storyCount();
+ if((lastN!==count||narrow!==(innerWidth<720)) && document.body.classList.contains("overview"))render();
+ lastN=count;narrow=innerWidth<720;
+ if(expanded)fitModelNames();
+});
+
+function viewMatrix(){
+ var ec=eventCount(),hit=boardHit(),q=state.matrixQ.trim().toLowerCase(),ms=models();
+ function cell(list,showAll){
+  var vis=list.filter(function(m){return showAll||!q||m.name.toLowerCase().indexOf(q)>=0});
+  if(!vis.length)return '<span class="dim">—</span>';
+  return '<div class="matrix-list">'+vis.map(function(m){
+   var dim=state.matrixCat!=="all"&&m.category!==state.matrixCat;
+   var extra=(ec[m.id]?'<sup class="mono">'+ec[m.id]+"</sup>":"")+(hit[m.id]?'<span class="dot" aria-hidden="true">●</span>':"");
+   return dim?'<span class="matrix-muted">'+modelBtn(m,extra)+'</span>':modelBtn(m,extra);
+  }).join("")+'</div>';
+ }
+ function block(region,label){
+  var vs=SNAP.vendors.filter(function(v){return v.region===region&&(!q||[v.name,...(v.aliases||[])].some(n=>n.toLowerCase().includes(q))||ms.some(function(m){return m.vendorId===v.id&&m.name.toLowerCase().indexOf(q)>=0}))});
+  var rows=vs.map(function(v){
+   var mine=ms.filter(function(m){return m.vendorId===v.id}),vm=!!q&&[v.name,...(v.aliases||[])].some(n=>n.toLowerCase().includes(q));
+   return '<tr><th scope="row" class="vendor">'+esc(v.name)+'</th><td>'+cell(mine.filter(function(m){return m.openWeights==="open"}),vm)+'</td><td>'+cell(mine.filter(function(m){return m.openWeights!=="open"}),vm)+"</td></tr>";
+  }).join("")||'<tr><td colspan="3" style="text-align:center" class="dim">没有匹配的厂商或模型。</td></tr>';
+  return '<div><h2>'+label+'<span class="mono">'+vs.length+' 家</span></h2>'+
+  '<table class="matrix" aria-label="'+label+'模型矩阵"><colgroup><col><col><col></colgroup>'+
+  '<thead><tr><th scope="col">厂商</th><th scope="col">开放权重（含开源）</th><th scope="col">未公开权重（闭源）</th></tr></thead><tbody>'+rows+"</tbody></table></div>";
+ }
+ var legend=CATS.map(function(c){
+  var active=state.matrixCat===c[0],dim=state.matrixCat!=="all"&&!active;
+  return '<button type="button" data-catfilter="'+c[0]+'" aria-pressed="'+active+'" style="opacity:'+(dim?.4:1)+";font-weight:"+(active?700:400)+(active?";text-decoration:underline;text-underline-offset:3px":"")+'"><span class="sw" style="background:'+catColor(c[0])+'"></span>'+esc(c[1])+"</button>";
+ }).join("");
+ return '<div class="matrix-tools"><h1 class="matrix-title">主流厂商的代表模型与权重开放情况</h1>'+
+ '<input type="search" id="matrix-q" aria-label="在矩阵中搜索模型或厂商" placeholder="搜索模型或厂商" value="'+esc(state.matrixQ)+'">'+
+ '<div class="legend" role="group" aria-label="类别图例，点击筛选">'+legend+
+ (state.matrixCat!=="all"?'<button type="button" data-catfilter="all" style="color:var(--accent)">清除筛选</button>':"")+"</div>"+
+ '<p class="dim">点击模型名查看详情 · 上标为动态数 · <span style="color:var(--cat-audio)">●</span> 当前在榜</p></div>'+
+ '<div class="matrix-grid">'+block("cn","中国厂商")+block("global","海外厂商")+"</div>";
+}
+function eventCard(e){
+ if(!e.refs){
+  if(cards.has(e.id))e=cards.get(e.id);
+  else return '<div class="card dim" role="status" data-card="'+e.id+'">正在读取动态…</div>';
+ }
+ return '<article class="card"><div class="meta"><span class="mono">'+esc(e.publishedDate.slice(5))+(e.dateIsFetch?" 抓取":e.effectiveOnly?" 生效":"")+"</span>"+catTag(e.category)+
+ "<span>"+esc(TYPE[e.eventType]||e.eventType)+"</span>"+(e.importance==="high"?'<span style="font-weight:700;color:var(--cat-video)">高重要度</span>':"")+
+ (e.vendorName?'<span style="font-weight:600;color:var(--text)">'+esc(e.vendorName)+"</span>":"")+"</div>"+
+ '<h3><a href="'+esc(e.sourceUrl)+'" target="_blank" rel="noreferrer">'+esc(e.title)+"</a></h3>"+
+ (e.conclusion?'<p class="small" style="line-height:1.6;margin:6px 0 0">'+esc(e.conclusion)+"</p>":"")+
+ (e.keyNumbers?'<p class="mono keynum" style="color:'+catColor(e.category)+'">'+esc(e.keyNumbers)+"</p>":"")+
+ '<div class="meta" style="margin-top:10px">'+e.refs.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noreferrer" style="font-weight:600;padding:6px 0">原文 · '+esc(s.name)+' ↗</a>').join("")+
+ e.modelIds.map(modelById).filter(Boolean).map(m=>'<button type="button" data-model="'+m.id+'" style="font-weight:600;padding:6px 0">模型：'+esc(e.modelIds.length===1&&e.modelName||m.name)+"</button>").join("")+"</div></article>";
+}
+function chips(id,items,cur){return items.map(function(it){
+ return '<button type="button" class="chip" data-chip="'+id+'" data-val="'+esc(it[0])+'" aria-pressed="'+(cur===it[0])+'">'+esc(it[1])+"</button>"}).join("")}
+function viewFeed(){
+ var f=state.feed,mb={};models().forEach(function(m){mb[m.id]=m});
+ var vendors=[["all","全部厂商"],...[...new Set([...SNAP.vendors.map(v=>v.name),...SNAP.events.flatMap(e=>e.vendorNames)])].map(n=>[n,n])];
+ var list=SNAP.events.filter(function(e){
+  if(f.cat!=="all"&&e.category!==f.cat)return false;
+  if(f.vendor!=="all"&&!e.vendorNames.includes(f.vendor))return false;
+  if(f.imp!=="all"&&e.importance!==f.imp)return false;
+  if(f.open!=="all"&&!e.modelIds.some(id=>mb[id]?.openWeights===f.open))return false;
+  if(f.q){var s=(e.title+e.conclusion+e.vendorName+e.modelName+e.modelIds.map(id=>mb[id]?.name||"").join(" ")+e.keyNumbers).toLowerCase();if(s.indexOf(f.q.toLowerCase())<0)return false}
+  return true});
+ var high=SNAP.events.filter(function(e){return e.importance==="high"}).slice(0,6);
+ return '<h2 class="sec">动态流</h2><p class="small dim">快照共 '+SNAP.events.length+' 条，按日期倒序，抓取日和生效日另有标注。</p>'+
+ '<div class="toolbar">'+chips("feed-cat",[["all","全部类别"]].concat(CATS),f.cat)+"</div>"+
+ '<div class="toolbar"><select id="feed-vendor" aria-label="按厂商筛选">'+vendors.map(function(v){return '<option value="'+esc(v[0])+'"'+(f.vendor===v[0]?" selected":"")+">"+esc(v[1])+"</option>"}).join("")+"</select>"+
+ chips("feed-imp",[["all","全部重要度"],["high","高"],["mid","中"],["low","低"]],f.imp)+
+ chips("feed-open",[["all","开放/闭源不限"],["open","开放权重"],["closed","闭源"]],f.open)+
+ '<input type="search" id="feed-q" aria-label="搜索动态" placeholder="搜索标题/结论/模型" value="'+esc(f.q)+'" style="flex:1;min-width:180px;max-width:320px"></div>'+
+ '<p class="small dim">筛选后 '+list.length+' 条</p>'+
+ (list.length?'<div class="cards">'+list.slice(0,pageLimits.feed).map(eventCard).join("")+"</div>"+more("feed",list.length):'<p class="dim">没有符合条件的动态。</p>')+
+ '<h3 class="sec">高重要度动态（最近 '+high.length+' 条）</h3><div class="cards">'+high.map(eventCard).join("")+"</div>";
+}
+function delta(r){
+ if(r.prevRank==null||!r.rank)return '<span class="dim" title="无可比名次">—</span>';
+ var d=r.prevRank-r.rank;
+ if(d>0)return '<span class="up">↑'+d+"</span>";if(d<0)return '<span class="down">↓'+(-d)+"</span>";return '<span class="dim">—</span>';
+}
+const boardInfo=new Map(data.leaderboards.map(b=>[b.id,b]));
+const boardSizes=new Map(data.boardSnapshots.map(b=>[b.boardId,b.count??b.entries.length]));
+const marks={game:"M7 7h10q3 0 4 5l1 5q0 4-4 2l-3-3H9l-3 3q-4 2-4-2l1-5q1-5 4-5ZM6 11h4m-2-2v4m7-2h.1m2.9 2h.1",
+ text:"M3 4h18v13H9l-6 4V4Zm4 5h10M7 13h6",vision:"M2 12Q12-4 22 12Q12 28 2 12Zm13 0a3 3 0 1 0-6 0a3 3 0 1 0 6 0",
+ code:"m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",agent:"M4 7h16v13H4ZM12 7V3M8 12v2m8-2v2m-6 3h4",
+ image:"M3 4h18v16H3ZM3 17l6-6 4 4 3-3 5 5M16 8h.1",video:"M3 5h13v14H3Zm13 5 5-3v10l-5-3Z",
+ model:"m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5",space:"M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z",repo:"M3 18l7-7 4 4 7-9m-7 0h7v7"};
+function boardMeta(row){
+ const d=boardInfo.get(row.boardId)||{};
+ const liveSearch=row.source==="github_search";
+ return {title:d.title||d.name||row.board||SRC[row.source],provider:d.provider||SRC[row.source]||row.source,
+  intro:d.description||(liveSearch?"近 30 天有更新的 LLM 仓库，按累计星标排序，独立于每日趋势。":SRC_NOTE[row.source]?.text||"按来源平台的最新分数和名次展示。"),
+  icon:d.icon||(liveSearch?"repo":"model"),source:data.sources.find(s=>s.id===row.source)};
+}
+function viewBoards(){
+ if(state.boardId)return boardPage();
+ const groups=rankings();
+ const tiles=groups.map(rows=>{
+   const r=rows[0], meta=boardMeta(r), featured=meta.icon==="game";
+   const count=fullBoards?rows.length:boardSizes.get(r.boardId);
+   const color=({game:"agent",text:"lang",vision:"world",code:"agent",video:"video",image:"image",repo:"audio"})[meta.icon]||r.category||"lang";
+   return '<a class="board-tile'+(featured?' featured':'')+'" href="#board/'+encodeURIComponent(r.boardId)+'" style="--tone:'+catColor(color)+'">'+
+    '<div class="tile-label"><i><svg viewBox="0 0 24 24"><path d="'+(marks[meta.icon]||marks.model)+'"/></svg></i><span><small>'+esc(meta.provider)+'</small><strong>'+esc(meta.title)+'</strong></span><span class="tile-link" aria-hidden="true">→</span></div>'+
+    '<p>'+esc(meta.intro)+'</p><div class="tile-foot"><b>'+count+' 条</b><span>'+(r.live?'直连 ':'快照 ')+esc(bj(r.batchAt).slice(0,10))+'</span></div></a>';
+ }).join("");
+ return '<div class="board-heading"><h2>榜单</h2><span>'+groups.length+' 个榜单 · '+boardCount()+' 条记录</span></div>'+
+ '<div class="board-catalog">'+tiles+'</div>';
+}
+function boardPage(){
+ const id=state.boardId;
+ const back='<a class="back-boards" href="#榜单">← 全部榜单</a>';
+ const rows=(fullBoards?state.boards:selectedRows).filter(r=>r.boardId===id).sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity));
+ if(!rows.length)return back+'<p class="notice">当前快照中没有这个榜单。如果是浏览器直连生成的榜单，请重新刷新榜单。</p>';
+ const first=rows[0],meta=boardMeta(first),game=meta.icon==="game",note=SRC_NOTE[first.source];
+ const src=meta.source?.url||note?.href;
+ const link=(url,label)=>url?'<a href="'+esc(safeLink(url))+'" target="_blank" rel="noreferrer">'+label+' ↗</a>':"";
+ const title=meta.provider+' · '+meta.title;
+ const heads=game?["名次","模型","Agent","总体模块分","早期需求","末轮需求"]:["名次","模型 / 项目","指标","变化"];
+ const body=rows.map(r=>{
+   const m=modelById(r.matchedModelId);
+   const name=m?modelBtn(m,"",r.name):game?esc(r.name):link(r.url,esc(r.name));
+   const rank='<td class="rank-num">'+(r.rank||"—")+'</td>';
+   if(game){
+    const p=data.products.find(p=>p.id===r.productId);
+    return '<tr>'+rank+'<td>'+name+'</td><td>'+(p?'<button class="agent-link" data-agent="'+esc(p.id)+'">'+esc(p.name)+'</button>':esc(r.harness))+'</td>'+
+     ["overall","earlierModule","finalModule"].map(k=>'<td class="score">'+(Number.isFinite(r.metrics[k])?r.metrics[k].toFixed(2):"—")+'</td>').join("")+'</tr>';
+   }
+   return '<tr>'+rank+'<td>'+name+(m?' '+link(r.url,"来源"):"")+(r.extra?'<div class="xs dim">'+esc(r.extra)+'</div>':"")+
+    (r.category?'<div>'+catTag(r.category)+'</div>':"")+'</td><td class="mono">'+esc(r.metric)+'</td><td>'+delta(r)+'</td></tr>';
+ }).join("");
+ return back+'<h2 class="sec">'+esc(title)+'</h2><p class="small">'+esc(meta.intro)+'</p>'+
+  '<div class="board-info">'+rows.length+' 条 · '+(first.live?'浏览器直连 ':'快照 ')+esc(bj(first.batchAt))+'（北京时间） '+link(src,'榜单来源')+' '+link(meta.source?.paper,'研究论文')+'</div>'+
+  (note?'<p class="small dim">'+esc(note.text)+'</p>':'')+
+  '<div class="board-scroll" tabindex="0"><table aria-label="'+esc(title)+'" class="board rank-table'+(game?' game-table':'')+'"><thead><tr>'+
+  heads.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function viewLibrary(){
+ var f=state.lib,ec=eventCount(),hit=boardHit();
+ var list=models().filter(function(m){
+  if(f.cat!=="all"&&m.category!==f.cat)return false;
+  if(f.open!=="all"&&m.openWeights!==f.open)return false;
+  if(f.q){var v=vendorById(m.vendorId);if((m.name+(v?[v.name,...(v.aliases||[])].join(" "):"")).toLowerCase().indexOf(f.q.toLowerCase())<0)return false}
+  return true});
+ return '<h2 class="sec">模型库</h2><div class="toolbar">'+chips("lib-cat",[["all","全部类别"]].concat(CATS),f.cat)+
+ chips("lib-open",[["all","开放/闭源不限"],["open","开放权重"],["closed","闭源"],["partial","拟开放"]],f.open)+
+ '<input type="search" id="lib-q" aria-label="搜索模型" placeholder="搜索模型或厂商" value="'+esc(f.q)+'" style="flex:1;min-width:180px;max-width:320px"></div>'+
+ '<p class="small dim">'+list.length+' 个模型</p><div class="cards c3">'+
+ list.map(function(m){var v=vendorById(m.vendorId);
+  return '<article class="card" style="border-left:3px solid '+catColor(m.category)+'"><div class="meta">'+catTag(m.category)+"<span>"+esc((OPEN[m.openWeights]||"未知"))+"</span><span>"+esc(v?v.name:"")+"</span></div>"+
+  '<h3>'+modelBtn(m)+"</h3>"+(m.note?'<p class="small dim">'+esc(m.note)+"</p>":"")+
+  '<p class="xs dim mono">动态 '+(ec[m.id]||0)+" 条"+(hit[m.id]?" · 当前在榜":"")+"</p>"+
+  '<button type="button" class="btn2" data-watch-model="'+m.id+'" aria-pressed="'+isWatch("model",m.id)+'">'+(isWatch("model",m.id)?"已关注":"关注")+"</button></article>"}).join("")+"</div>";
+}
+function viewVendors(){
+ var ec=eventCount();
+ return '<h2 class="sec">厂商</h2><div class="cards">'+SNAP.vendors.map(function(v){
+  var mine=models().filter(function(m){return m.vendorId===v.id});
+  var open=mine.filter(function(m){return m.openWeights==="open"}),closed=mine.filter(function(m){return m.openWeights!=="open"});
+  var ev=store?(stats.byVendor[v.id]||0):SNAP.events.filter(function(e){return e.vendorIds.includes(v.id)}).length;
+  function names(list){return list.length?list.map(function(m){return modelBtn(m)}).join('<span class="dim">、</span>'):'<span class="dim">—</span>'}
+  return '<article class="card"><div class="meta"><span>'+(v.region==="cn"?"中国厂商":"海外厂商")+'</span><span class="mono">'+mine.length+' 个模型 · 动态 '+ev+' 条</span></div>'+
+  '<h3 style="font-size:18px">'+esc(v.name)+"</h3>"+
+  '<p class="small"><span class="dim">开放权重：</span>'+names(open)+'</p><p class="small"><span class="dim">未公开权重：</span>'+names(closed)+"</p>"+
+  '<button type="button" class="btn2" data-watch-vendor="'+v.id+'" aria-pressed="'+isWatch("vendor",v.id)+'">'+(isWatch("vendor",v.id)?"已关注":"关注厂商")+"</button></article>";
+ }).join("")+"</div>";
+}
+function viewCompare(){
+ var picked=state.compare.map(modelById).filter(Boolean),ec=eventCount();
+ var pool=models().filter(function(m){return state.compare.indexOf(m.id)>=0||picked.length<4});
+ var rows=[["厂商",function(m){var v=vendorById(m.vendorId);return v?v.name:""}],
+  ["类别",function(m){return catLabel(m.category)}],["权重开放",function(m){return (OPEN[m.openWeights]||"未知")}],
+  ["相关动态",function(m){return (ec[m.id]||0)+" 条"}],
+  ["榜单位置",function(m){var rs=state.boards.filter(function(r){return r.matchedModelId===m.id&&r.rank>0});
+    return rs.length?rs.map(function(r){return SRC[r.source]+(r.board?" "+r.board:"")+" 第"+r.rank+"名"}).join("；"):"未在榜"}],
+  ["备注",function(m){return m.note||"—"}]];
+ return '<h2 class="sec">对比（选 2–4 个模型）</h2><p class="small dim">已选 '+picked.length+' 个。点击下方模型名加入/移出对比。</p>'+
+ '<div class="card"><div class="pick-list">'+pool.map(function(m){
+   return '<button type="button" class="chip" data-compare="'+m.id+'" aria-pressed="'+(state.compare.indexOf(m.id)>=0)+'" style="color:'+catColor(m.category)+'">'+esc(m.name)+"</button>"}).join("")+"</div></div>"+
+ (picked.length>=2?'<div class="card" style="margin-top:16px;overflow-x:auto"><table class="board"><thead><tr><th></th>'+picked.map(function(m){return "<th>"+modelBtn(m)+"</th>"}).join("")+"</tr></thead><tbody>"+
+  rows.map(function(r){return "<tr><th>"+r[0]+"</th>"+picked.map(function(m){return "<td>"+esc(r[1](m))+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>"
+  :'<p class="dim" style="margin-top:16px">再选 '+(2-picked.length)+' 个模型开始对比。</p>');
+}
+function viewTimeline(){
+ var list=SNAP.events.filter(function(e){return state.tlCat==="all"||e.category===state.tlCat});
+ var byDate={};list.forEach(function(e){byDate[e.publishedDate]=(byDate[e.publishedDate]||0)+1});
+ var dates=Object.keys(byDate).sort().reverse(),max=Math.max.apply(null,dates.map(function(d){return byDate[d]}).concat([1]));
+ return '<h2 class="sec">时间线</h2><div class="toolbar">'+chips("tl-cat",[["all","全部类别"]].concat(CATS),state.tlCat)+"</div>"+
+ dates.slice(0,pageLimits.timeline).map(function(d){
+  var evs=list.filter(function(e){return e.publishedDate===d});
+  return '<div class="bar-row"><span class="mono">'+esc(d)+'</span><span class="bar"><i style="width:'+Math.round(byDate[d]/max*100)+'%"></i></span><span class="mono">'+byDate[d]+"</span></div>"+
+  '<div class="cards" style="margin:8px 0 20px">'+evs.map(eventCard).join("")+"</div>";
+ }).join("")+more("timeline",dates.length);
+}
+function viewBrief(){
+ const [since,snapDate]=datesForBrief();
+ var recent=store?brief:SNAP.events.filter(e=>e.publishedDate>=since&&e.publishedDate<=snapDate);
+ var pool=recent.filter(e=>!e.effectiveOnly);
+ function sec(title,types){var items=pool.filter(function(e){return types.indexOf(e.eventType)>=0});
+  if(!items.length)return "";
+  return '<h3 class="sec">'+title+'</h3><ul style="line-height:1.8;padding-left:20px">'+items.map(function(e){
+   return "<li><strong>"+esc(e.title)+"</strong>"+(e.conclusion?"——"+esc(e.conclusion):"")+(e.keyNumbers?' <span class="mono" style="color:'+catColor(e.category)+'">'+esc(e.keyNumbers)+"</span>":"")+
+   e.refs.map(s=>' <a href="'+esc(s.url)+'" target="_blank" rel="noreferrer">['+esc(e.id)+"] 原文 ↗</a>").join("")+"</li>"}).join("")+"</ul>"}
+ var high=pool.filter(function(e){return e.importance==="high"});
+ return '<h2 class="sec">周简报</h2><p class="small dim">由快照动态按类型自动归组（'+since+" 至 "+snapDate+"，共 "+pool.length+" 条），每条标注依据动态编号并链接原文；静态版不调用模型生成。</p>"+
+ (high.length?'<div class="notice"><strong>本周高重要度 '+high.length+" 条：</strong>"+high.map(function(e){return esc(e.title)}).join("；")+"</div>":"")+
+ sec("新发布",["release"])+sec("版本迭代",["update"])+sec("定价与开源",["pricing","open"])+sec("榜单与合作",["leaderboard","deal"])+sec("其他动态",["other"]);
+}
+function viewWatch(){
+ var wm=state.watch.filter(function(w){return w.kind==="model"}).map(function(w){return modelById(w.refId)}).filter(Boolean);
+ var wv=state.watch.filter(function(w){return w.kind==="vendor"}).map(function(w){return vendorById(w.refId)}).filter(Boolean);
+ 
+ var wp=(data.products||[]).filter(p=>isWatch("product",p.id));
+ var alerts=SNAP.events.filter(function(e){return e.importance==="high"&&(wp.some(p=>e.productIds.includes(p.id))||wv.some(v=>e.vendorIds.includes(v.id))||wm.some(m=>e.modelIds.includes(m.id)))});
+ if(!wm.length&&!wv.length&&!wp.length)return '<h2 class="sec">关注</h2><p class="dim">还没有关注。在总览的「Agent 与产品」、模型库或厂商页点「关注」，关注对象的高重要度动态会出现在这里。关注保存在本机浏览器。</p>';
+ return '<h2 class="sec">关注</h2>'+
+ (wp.length?'<h3 class="sec">Agent 与产品 · '+wp.length+'</h3><div class="card">'+productList(wp)+'</div>':"")+
+ (wv.length?'<h3 class="sec">厂商</h3><div class="toolbar">'+wv.map(function(v){return '<button type="button" class="chip" data-watch-vendor="'+v.id+'" aria-pressed="true">'+esc(v.name)+" ✕</button>"}).join("")+"</div>":"")+
+ (wm.length?'<h3 class="sec">模型</h3><div class="toolbar">'+wm.map(function(m){return '<span class="chip">'+modelBtn(m)+' <button type="button" data-watch-model="'+m.id+'" aria-label="取消关注 '+esc(m.name)+'">✕</button></span>'}).join("")+"</div>":"")+
+ '<h3 class="sec">高重要度提醒（'+alerts.length+' 条）</h3>'+(alerts.length?'<div class="cards">'+alerts.slice(0,pageLimits.watch).map(eventCard).join("")+"</div>"+more("watch",alerts.length):'<p class="dim">暂无。</p>');
+}
+function viewAdmin(){
+ return '<h2 class="sec">管理（本机）</h2><p class="small dim">静态版没有后台数据库：这里的新增/隐藏只保存在本机浏览器 localStorage，不会写回部署文件。团队共享修改请更新 data 目录并重新生成索引、部署。</p>'+
+ '<div class="card"><h3 style="margin-top:0">新增模型到观察名单</h3><form id="add-model" class="toolbar">'+
+ '<select name="vendorId" aria-label="厂商">'+SNAP.vendors.map(function(v){return '<option value="'+v.id+'">'+esc(v.name)+"</option>"}).join("")+"</select>"+
+ '<input type="text" name="name" required placeholder="模型名" aria-label="模型名">'+
+ '<select name="category" aria-label="类别">'+CATS.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+"</option>"}).join("")+"</select>"+
+ '<select name="openWeights" aria-label="权重开放情况"><option value="open">开放权重</option><option value="closed">闭源</option><option value="partial">拟开放</option></select>'+
+ '<button class="btn" type="submit">添加</button></form>'+
+ (state.custom.length?'<h3 class="sec">本机新增（'+state.custom.length+'）</h3><div class="toolbar">'+state.custom.map(function(m){
+   return '<span class="chip">'+modelBtn(m)+' <button type="button" data-del-custom="'+m.id+'" aria-label="删除 '+esc(m.name)+'">✕</button></span>'}).join("")+"</div>":"")+
+ (state.hidden.length?'<p class="small">已隐藏 '+state.hidden.length+' 个模型。<button type="button" class="btn2" id="unhide">全部恢复</button></p>':"")+
+ '<p class="small dim">在模型详情页可隐藏单个模型。</p></div>';
+}
+function viewDeploy(){
+ return '<h2 class="sec">部署到 GitHub Pages</h2><div class="notice">'+
+ '<p style="margin-top:0">静态看板 · '+(store?'正在按需加载 <code>data/</code> 中的分片。':'正在使用离线完整快照。')+'</p>'+
+ '<ol class="steps"><li>把 <code>index.html</code> 与整个 <code>data/</code> 目录一起提交。保留目录层级。</li>'+
+ '<li>在 Settings → Pages 中选择发布分支与目录。确认数据适合该网站的访问范围再发布。</li>'+
+ '<li>更新基础库或日期归档后，运行 <code>node tools/radar.mjs build</code> 生成摘要与索引，再运行 <code>node tools/radar.mjs check</code>。请一同提交变动。</li></ol>'+
+ '<p>单文件超过 5 MiB 提醒，归档达到 20 MiB 按记录拆分，无法拆分时阻止构建。站点达到 800 MB 提醒，达到 1 GB 阻止构建。</p>'+
+ '<p>离线使用可下载 HTML 和完整快照，双击 HTML 后选择 data 目录或完整 JSON。导出不包含浏览器直连刷新的结果和本机修改。</p>'+
+ '<button type="button" id="json-download" class="btn2">下载 radar.json</button></div>';
+}
+function viewModel(id){
+ var m=modelById(id);if(!m)return '<p class="dim">模型不存在。</p>';
+ var v=vendorById(m.vendorId);
+ var evs=store?related:SNAP.events.filter(function(e){return e.modelIds.includes(id)});
+ var boards=state.boards.filter(function(r){return r.matchedModelId===id&&r.rank>0});
+ var siblings=models().filter(function(x){return x.vendorId===m.vendorId&&x.id!==id});
+ return '<button type="button" class="btn2" id="back">← 返回</button>'+
+ '<div style="border-bottom:2px solid '+catColor(m.category)+';padding-bottom:16px;margin-top:16px">'+
+ '<div class="meta">'+catTag(m.category)+"<span>"+esc((OPEN[m.openWeights]||"未知"))+"</span><span>"+esc(v?v.name:"")+"（"+(v&&v.region==="cn"?"中国厂商":"海外厂商")+"）</span></div>"+
+ '<h1 style="font-size:30px;font-weight:800;margin:6px 0;color:'+catColor(m.category)+'">'+esc(m.name)+"</h1>"+
+ (m.note?'<p class="small dim">'+esc(m.note)+"</p>":"")+
+ '<div class="toolbar"><button type="button" class="btn2" data-watch-model="'+m.id+'" aria-pressed="'+isWatch("model",m.id)+'">'+(isWatch("model",m.id)?"已关注":"关注")+"</button>"+
+ '<button type="button" class="btn2" data-hide-model="'+m.id+'">在本机隐藏</button></div></div>'+
+ '<dl class="kv"><div><dt>厂商</dt><dd>'+esc(v?v.name:"")+'</dd></div><div><dt>类别</dt><dd>'+esc(catLabel(m.category))+
+ '</dd></div><div><dt>权重开放情况</dt><dd>'+esc((OPEN[m.openWeights]||"未知"))+'</dd></div><div><dt>相关动态</dt><dd>'+evs.length+
+ ' 条</dd></div><div><dt>榜单位置</dt><dd>'+(boards.length?boards.length+" 处在榜":"未在榜")+"</dd></div></dl>"+
+ '<h3 class="sec">榜单位置</h3>'+(boards.length?'<div class="card" style="padding:8px 12px"><table class="board"><thead><tr><th>榜单</th><th>名次</th><th>条目</th><th>指标</th><th>变化</th></tr></thead><tbody>'+
+  boards.map(function(r){return "<tr><td>"+esc(SRC[r.source])+(r.board?" · "+esc(r.board):"")+'</td><td class="mono">'+(r.rank>0?r.rank:"—")+"</td><td>"+esc(r.name)+'</td><td class="mono xs">'+esc(r.metric)+'</td><td class="mono xs">'+delta(r)+"</td></tr>"}).join("")+"</tbody></table></div>"
+  :'<p class="dim">当前快照榜单中未匹配到该模型。</p>')+
+ '<h3 class="sec">相关动态</h3>'+(evs.length?'<div class="cards">'+evs.slice(0,pageLimits.model).map(eventCard).join("")+"</div>"+more("model",evs.length):'<p class="dim">暂无关联动态。</p>')+
+ '<h3 class="sec">同厂商其他模型</h3><p class="small">'+(siblings.length?siblings.map(function(s){return modelBtn(s)}).join('<span class="dim">、</span>'):'<span class="dim">—</span>')+"</p>";
+}
+
+/* ---------- render ---------- */
+var VIEWS={"总览":viewOverview,"厂商矩阵":viewMatrix,"动态":viewFeed,"榜单":viewBoards,"Agent 与产品":agentPage,"模型库":viewLibrary,"厂商":viewVendors,"对比":viewCompare,"时间线":viewTimeline,"周简报":viewBrief,"关注":viewWatch,"管理":viewAdmin,"部署说明":viewDeploy};
+function drawTabs(){
+ document.getElementById("tabs").innerHTML=TABS.map(function(t){
+  return '<button type="button" data-tab="'+t+'" aria-pressed="'+(state.tab===t&&state.modelId===null)+'">'+t+"</button>"}).join("");
+}
+function render(){
+ dismissTip();
+ document.body.classList.toggle("overview",state.tab==="总览"&&state.modelId===null);
+ drawTabs();
+ const id=++drawing;
+ document.getElementById("view").innerHTML=state.modelId!==null?viewModel(state.modelId):VIEWS[state.tab]();
+ document.body.classList.toggle("expanded",expanded&&document.body.classList.contains("overview"));
+ if(expanded)fitModelNames();
+ bind();
+ fillCards(id);
+ if(state.tab==="Agent 与产品"&&state.agentId&&state.modelId==null)agentRelated();
+}
+function bind(){
+ function search(id,update){
+  const field=byId(id);
+  if(!field)return;
+  async function change(e){
+   if(e.isComposing||!field.isConnected)return;
+   if(id==="feed-q"&&field.value&&!termsReady){
+    try{await ensure("terms")}
+    catch(err){showPanel("检索失败",problem(err));panel.querySelector("[data-retry]").onclick=()=>{panel.close();change(e)};return}
+    if(!field.isConnected)return;
+   }
+   const start=field.selectionStart,end=field.selectionEnd;
+   update(field.value);
+   render();
+   const current=byId(id);
+   current.focus({preventScroll:true});
+   current.setSelectionRange(start,end);
+  }
+  field.addEventListener("compositionend",change);
+  field.addEventListener("input",change);
+ }
+ search("product-q",value=>state.agents.q=value);
+ if(byId("product-q")){
+  const grid=document.querySelector(".product-grid");
+  if(grid)grid.addEventListener("click",e=>{
+   const tile=e.target.closest(".agent-tile");
+   if(tile&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)agentReturn={hash:tile.hash,y:scrollY};
+  });
+  if(agentReturn){
+   const tile=Array.from(document.querySelectorAll(".agent-tile")).find(t=>t.hash===agentReturn.hash);
+   if(tile){window.scrollTo(0,agentReturn.y);tile.focus({preventScroll:true})}
+   agentReturn=null;
+  }
+ }
+ byId("product-type")?.addEventListener("change",e=>{state.agents.type=e.target.value;render()});
+ byId("reset-agents")?.addEventListener("click",()=>{state.agents={q:"",stage:"all",type:"all"};render()});
+ for(const button of document.querySelectorAll("#view [data-stage]")){
+  button.onclick=()=>{state.agents.stage=button.dataset.stage;render()};
+ }
+ search("matrix-q",value=>state.matrixQ=value);
+ search("feed-q",value=>{state.feed.q=value;pageLimits.feed=50});
+ search("lib-q",value=>state.lib.q=value);
+ byId("feed-vendor")?.addEventListener("change",e=>{pageLimits.feed=50;state.feed.vendor=e.target.value;render()});
+ byId("back")?.addEventListener("click",()=>{if(state.boardId)location.hash="board/"+encodeURIComponent(state.boardId);else if(state.agentId)location.hash="agent/"+encodeURIComponent(state.agentId);else go(state.tab)});
+ byId("unhide")?.addEventListener("click",()=>{state.hidden=[];lsSet("llm-board-hidden",[]);render()});
+ byId("add-model")?.addEventListener("submit",function(ev){ev.preventDefault();
+  var fd=new FormData(this),name=String(fd.get("name")||"").trim();if(!name)return;
+  state.custom.push({id:Date.now(),vendorId:Number(fd.get("vendorId")),name:name,category:String(fd.get("category")),openWeights:String(fd.get("openWeights")),note:"本机新增"});
+  lsSet("llm-board-custom-models",state.custom);render()});
+}
+document.addEventListener("click",function(ev){
+ const moreKey=ev.target.closest("[data-more]")?.dataset.more;
+ if(moreKey&&Object.hasOwn(pageLimits,moreKey)){
+  pageLimits[moreKey]+=moreKey==="timeline"?7:50;
+  render();return;
+ }
+ var t=ev.target.closest("[data-tab],[data-model],[data-catfilter],[data-chip],[data-watch-model],[data-watch-vendor],[data-compare],[data-hide-model],[data-del-custom]");
+ if(!t)return;
+ if(t.dataset.tab&&TABS.includes(t.dataset.tab)){if(t.dataset.tab==="总览")expanded=false;go(t.dataset.tab)}
+ else if(t.dataset.model)go(state.tab,Number(t.dataset.model));
+ else if(t.dataset.catfilter!==undefined){state.matrixCat=t.dataset.catfilter;render()}
+ else if(t.dataset.chip){var k=t.dataset.chip,v=t.dataset.val;
+  if(k.startsWith("feed-"))pageLimits.feed=50;
+  if(k==="tl-cat")pageLimits.timeline=7;
+  if(k==="feed-cat")state.feed.cat=v;else if(k==="feed-imp")state.feed.imp=v;else if(k==="feed-open")state.feed.open=v;
+  else if(k==="lib-cat")state.lib.cat=v;else if(k==="lib-open")state.lib.open=v;else if(k==="tl-cat")state.tlCat=v;render()}
+ else if(t.dataset.watchModel)toggleWatch("model",Number(t.dataset.watchModel));
+ else if(t.dataset.watchVendor)toggleWatch("vendor",Number(t.dataset.watchVendor));
+ else if(t.dataset.compare){var id=Number(t.dataset.compare);
+  state.compare=state.compare.indexOf(id)>=0?state.compare.filter(function(x){return x!==id}):(state.compare.length<4?state.compare.concat([id]):state.compare);render()}
+ else if(t.dataset.hideModel){state.hidden.push(Number(t.dataset.hideModel));lsSet("llm-board-hidden",state.hidden);go("厂商矩阵")}
+ else if(t.dataset.delCustom){state.custom=state.custom.filter(function(m){return m.id!==Number(t.dataset.delCustom)});lsSet("llm-board-custom-models",state.custom);render()}
+});
+
+/* ---------- browser-direct refresh ---------- */
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,"")}
+function matchModel(name){
+ // Exact normalized names only. Substring matching can map Kling to Ling.
+ const key=norm(name);
+ const existing=SNAP.boards.find(r=>r.name===name && r.matchedModelId!=null);
+ if(existing) return existing.matchedModelId;
+ const m=models().find(m=>norm(m.name)===key);
+ return m?.id??null;
+}
+function row(source,board,rank,name,metric,url,category,extra){
+ const known=SNAP.boards.find(r=>r.source===source && r.board===board);
+ return {id:source+"-"+board+"-"+rank+"-"+name,source,board,
+   boardId:known?.boardId || source+":"+board,rank,name,metric,url:safeLink(url),
+   category:category||"",matchedModelId:matchModel(name),extra:extra||"",
+   live:true,batchAt:new Date().toISOString(),prevRank:null};
+}
+var PIPE={"text-generation":"lang","image-text-to-text":"lang","text2text-generation":"lang","text-to-image":"image","image-to-image":"image","text-to-speech":"audio","automatic-speech-recognition":"audio","text-to-audio":"audio","text-to-video":"video","image-to-video":"video","text-to-3d":"3d","image-to-3d":"3d"};
+function fetchJson(url){return fetch(url,{signal:AbortSignal.timeout(18000)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function refreshHf(){
+ return Promise.all([
+  fetchJson("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=20"),
+  fetchJson("https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=10").catch(function(){return[]})
+ ]).then(function(res){
+  var rows=res[0].map(function(m,i){return row("hf_models","",i+1,m.id,
+   "热度 "+(m.trendingScore!=null?m.trendingScore:"-")+" · 下载 "+(m.downloads||0).toLocaleString()+" · 点赞 "+(m.likes||0).toLocaleString(),
+   "https://huggingface.co/"+m.id,PIPE[m.pipeline_tag]||"",[m.pipeline_tag||"",m.createdAt?"创建 "+m.createdAt.slice(0,10):""].filter(Boolean).join(" · "))});
+  res[1].forEach(function(s,i){rows.push(row("hf_spaces","",i+1,s.id,
+   "热度 "+(s.trendingScore!=null?s.trendingScore:"-")+" · 点赞 "+(s.likes||0).toLocaleString(),
+   "https://huggingface.co/spaces/"+s.id,"agent",s.sdk||""))});
+  return rows})}
+var ARENA_BOARDS=[["text","Text（语言）","lang"],["vision","Vision（多模态）","lang"],["webdev","WebDev（代码）","agent"],
+["text_to_image","Text to Image（文生图）","image"],["image_edit","Image Edit（图像编辑）","image"],
+["text_to_video","Text to Video（文生视频）","video"],["image_to_video","Image to Video（图生视频）","video"],["agent","Agent","agent"]];
+function refreshArena(){
+ var where=encodeURIComponent("\"category\"='overall'");
+ return Promise.all(ARENA_BOARDS.map(function(b){
+  return fetchJson("https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config="+b[0]+"&split=latest&where="+where+"&offset=0&length=20")
+  .then(function(d){return (d.rows||[]).map(function(x){var r=x.row;if(!r.model_name||typeof r.rank!=="number")return null;
+    var metric="";
+    if(typeof r.rating==="number")metric="Arena 分 "+Math.round(r.rating)+((typeof r.rating_lower==="number"&&typeof r.rating_upper==="number")?"（"+Math.round(r.rating_lower)+"–"+Math.round(r.rating_upper)+"）":"");
+    else if(typeof r.index_score==="number")metric="指数分 "+Math.round(r.index_score);
+    else if(typeof r.score==="number")metric="得分 "+r.score.toFixed(3);
+    var votes=r.vote_count!=null?r.vote_count:r.session_count;
+    if(typeof votes==="number")metric+=(metric?" · ":"")+(r.vote_count!=null?"票 ":"会话 ")+Math.round(votes).toLocaleString();
+    return row("arena",b[1],Math.round(r.rank),r.model_name,metric,"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",b[2],
+     [r.organization||"",r.license||"",r.leaderboard_publish_date?"榜单发布 "+r.leaderboard_publish_date:""].filter(Boolean).join(" · "))}).filter(Boolean)})
+  .catch(function(){return null});
+ })).then(function(parts){
+  var rows=parts.filter(Boolean).reduce(function(a,b){return a.concat(b)},[]);
+  if(!rows.length)throw new Error("Arena 数据集读取失败");return rows})}
+function refreshGithub(){
+ var since=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+ var q=encodeURIComponent("topic:llm pushed:>"+since);
+ return fetchJson("https://api.github.com/search/repositories?q="+q+"&sort=stars&order=desc&per_page=20")
+ .then(function(d){return (d.items||[]).map(function(r,i){return row("github_search","近期活跃 LLM 仓库",i+1,r.full_name,
+  "★ "+(r.stargazers_count||0).toLocaleString(),r.html_url,"agent",
+  [r.language||"",String(r.description||"").slice(0,140)].filter(Boolean).join(" · "))})})}
+function refreshHiggsfield(){
+ return fetch("https://www.higgsfield.company/arena",{signal:AbortSignal.timeout(18000)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
+ .then(function(){throw new Error("页面可达但静态版不解析其内嵌数据，保留快照")})}
+document.getElementById("refresh-btn").addEventListener("click",async function(){
+ var btn=this,msg=document.getElementById("refresh-msg");btn.disabled=true;btn.textContent="刷新中…";
+ try{await ensure("boards")}
+ catch(err){btn.disabled=false;btn.textContent="浏览器直连刷新榜单";msg.textContent="榜单读取失败 · "+err.message;return}
+ var jobs=[["hf_models",refreshHf,"Hugging Face"],["arena",refreshArena,"Arena"],["github",refreshGithub,"GitHub"],["higgsfield",refreshHiggsfield,"Higgsfield"]];
+ Promise.all(jobs.map(function(j){
+  return j[1]().then(function(rows){
+   if(!rows.length)throw new Error("没有可用条目");
+   if(j[0]==="github"){
+     SRC.github_search="GitHub Search";
+     SRC_NOTE.github_search={text:"近 30 天有更新的 LLM 仓库，按总星标排列，独立于每日趋势。",href:"https://github.com/topics/llm",link:"LLM 专题 ↗"};
+   }
+   const refreshed=new Set(rows.map(r=>r.boardId));
+   const missing=state.boards.some(r=>(r.source===j[0]||(j[0]==="hf_models"&&r.source==="hf_spaces"))&&j[0]!=="github"&&!refreshed.has(r.boardId));
+   for(const r of rows){
+     const old=state.boards.find(x=>x.boardId===r.boardId && x.name===r.name);
+     r.prevRank=old?.rank??null;
+     state.boardLive[r.source]=true;
+   }
+   state.boards=state.boards.filter(r=>!refreshed.has(r.boardId)).concat(rows);
+   return j[2]+" ✓ "+rows.length+" 条"+(missing?"（未更新分榜保留原数据）":"");
+  }).catch(function(e){return j[2]+" ✕（"+e.message+"，保留快照）"});
+ })).then(function(parts){
+  msg.textContent="浏览器直连刷新："+parts.join(" · ")+"。刷新结果只存在当前页面，重新打开回到快照。";
+  btn.disabled=false;btn.textContent="浏览器直连刷新榜单";enter();
+ });
+});
+
+function download(filename, contents, type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([contents],{type:type+";charset=utf-8"}));
+  a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+byId("download-btn").onclick=()=>download("index.html",pageSource,"text/html");
+byId("view").addEventListener("click",e=>{
+  if(e.target.closest("#json-download"))exportJSON(e.target.closest("#json-download"));
+});
+byId("snap-line").textContent="静态快照 · "+bj(SNAP.snapshotAt)+"（北京时间）· GitHub Pages 版";
+byId("stats-line").textContent="跟踪 "+SNAP.vendors.length+" 家厂商 · "+SNAP.models.length+" 个模型 · 动态 "+(stats?.events??SNAP.events.length)+" 条 · 榜单 "+boardCount()+" 条";
+const statusLabels={gamebench:"3DGameAgentBench",events:"动态检索",hf:"Hugging Face",github:"GitHub",arena:"Arena",higgsfield:"Higgsfield"};
+byId("source-line").textContent=[...new Set([...Object.keys(statusLabels),...Object.keys(SNAP.status)])]
+  .filter(k=>Object.hasOwn(SNAP.status,k)).map(k=>(statusLabels[k]||k)+" "+fmtTime(SNAP.status[k])).join("  ");
+fromHash();
+}
+
+const local=location.protocol==="file:";
+function loadMessage(message){
+  byId("loader").hidden=false;
+  byId("loading").textContent=message;
+  byId("choose").hidden=byId("choose-folder").hidden=false;
+  byId("retry").hidden=local;
+}
+async function loadBoard(file,folder){
+  byId("choose").hidden=byId("choose-folder").hidden=byId("retry").hidden=true;
+  byId("loading").textContent="正在读取看板摘要…";
+  try{
+    let data,store=null;
+    if(file){
+      data=JSON.parse((await file.text()).replace(/^\uFEFF/,""));
+      if(data.format===2)throw Error("请使用「选择 data 目录」打开分片。");
+    }else{
+      store=shardStore(folder);
+      try{data=await store.open()}
+      catch(err){
+        if(folder||err.status!==404)throw err;
+        const r=await fetch("./radar.json",{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+        if(!r.ok)throw err;
+        data=await r.json();store=null;
+      }
+    }
+    const snapshot=readRadar(data);
+    startBoard(data,snapshot,store);
+    byId("loader").hidden=true;
+    byId("bottom").hidden=false;
+  }catch(err){
+    loadMessage("无法读取看板。"+(err instanceof SyntaxError?"JSON 格式不正确。":err.message)+" 请检查后重试，或选择本地数据。");
+  }
+}
+byId("retry").onclick=()=>loadBoard();
+byId("file").onchange=function(){const f=this.files[0];this.value="";if(f)loadBoard(f)};
+byId("folder").onchange=function(){
+  const files=new Map([...this.files].map(f=>[f.webkitRelativePath.split("/").slice(1).join("/"),f]));
+  this.value="";
+  if(files.size)loadBoard(null,files);
+};
+if(local)loadMessage("本地预览 · 选择 data 目录，或打开已导出的 radar.json。文件仅在本机读取。");
+else loadBoard();
+</script>
+</body>
+</html>
